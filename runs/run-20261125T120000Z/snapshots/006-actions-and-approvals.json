@@ -1,0 +1,57 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "S-28b1ba27ff3b",
+  "run_id": "run-20261125T120000Z",
+  "stage": "actions-and-approvals",
+  "sequence": 6,
+  "created_at": "2026-11-25T21:16:26.877417Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "S-9d09b023eabf",
+    "path": "runs\\run-20261125T120000Z\\snapshots\\005-impact-analysis.json",
+    "sha256": "sha256:9ac9a3cbec031cc80696702c4a35af1b58a21f8b9dc2075d37844a264287f01e"
+  },
+  "consumed_record_ids": [
+    "S-9d09b023eabf"
+  ],
+  "produced_record_ids": [
+    "REC-e3271ba8f628"
+  ],
+  "state": {
+    "proposed_actions": [],
+    "approval_requirements": [
+      {
+        "id": "APR-LEGAL",
+        "summary": "Legal interpretation required",
+        "evidence_ids": [],
+        "owner": "Legal",
+        "rationale": null,
+        "status": "pending"
+      }
+    ],
+    "escalations": [
+      {
+        "id": "ESC-001",
+        "summary": "Escalate missing live source retrieval",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "U-SCOPE",
+      "summary": "Live business source content and policy body are not verified",
+      "evidence_ids": [
+        "SRC-POLICY",
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": null,
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

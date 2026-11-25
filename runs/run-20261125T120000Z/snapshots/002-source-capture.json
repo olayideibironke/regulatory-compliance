@@ -1,0 +1,140 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "S-7cdbb3a36ec7",
+  "run_id": "run-20261125T120000Z",
+  "stage": "source-capture",
+  "sequence": 2,
+  "created_at": "2026-11-25T21:16:26.876890Z",
+  "status": "partial",
+  "predecessor": {
+    "snapshot_id": "S-0336409b7f25",
+    "path": "runs\\run-20261125T120000Z\\snapshots\\001-scope.json",
+    "sha256": "sha256:5507a5b4146038dc87451381442cbe81c5ca03ba9546e2ce16708d6977a5e0ad"
+  },
+  "consumed_record_ids": [
+    "S-0336409b7f25"
+  ],
+  "produced_record_ids": [
+    "REC-ab6952c6ec18"
+  ],
+  "state": {
+    "sources": [
+      {
+        "id": "SRC-POLICY",
+        "summary": "Notion response did not expose verified policy content",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "internal-policy",
+        "authority": "internal-control",
+        "locator": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": {
+          "policy_version": "AI-POL-2026-08-15",
+          "context_revision": "RC-CONTEXT-2026-09-12-R1",
+          "observation_date": "2026-08-26",
+          "authoring_clarification_date": "2026-09-12"
+        },
+        "content_hash": null,
+        "local_reference": null
+      },
+      {
+        "id": "SRC-SYSTEMS",
+        "summary": "AI System Register retrieval requires runtime connector",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "systems",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null
+      },
+      {
+        "id": "SRC-EVIDENCE",
+        "summary": "Incident Evidence Register retrieval requires runtime connector",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "evidence",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null
+      },
+      {
+        "id": "SRC-CALENDAR",
+        "summary": "Compliance Calendar retrieval requires runtime connector",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "calendar",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null
+      },
+      {
+        "id": "SRC-EURLex",
+        "summary": "EUR-Lex binding source retrieval requires runtime network",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "binding-regulation",
+        "authority": "binding",
+        "locator": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null
+      },
+      {
+        "id": "SRC-GUIDANCE",
+        "summary": "Commission guidance retrieval requires runtime network",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "official-guidance",
+        "authority": "advisory",
+        "locator": "https://digital-strategy.ec.europa.eu/",
+        "retrieved_at": "2026-11-25T21:16:26.870876Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": null,
+        "content_hash": null,
+        "local_reference": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "U-SCOPE",
+      "summary": "Live business source content and policy body are not verified",
+      "evidence_ids": [
+        "SRC-POLICY",
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": null,
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

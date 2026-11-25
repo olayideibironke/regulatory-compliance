@@ -1,0 +1,52 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "S-2d856ddd09c5",
+  "run_id": "run-20261125T120000Z",
+  "stage": "authority-and-timing",
+  "sequence": 3,
+  "created_at": "2026-11-25T20:58:11.383721Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "S-7cdbb3a36ec7",
+    "path": "runs\\run-20261125T120000Z\\snapshots\\002-source-capture.json",
+    "sha256": "sha256:251f919b3bed0cc00a9b6f7dfc573f99094d1b359a8c509540f4d86a635380ae"
+  },
+  "consumed_record_ids": [
+    "S-7cdbb3a36ec7"
+  ],
+  "produced_record_ids": [
+    "REC-02b8ef8e89af"
+  ],
+  "state": {
+    "binding_rules": [],
+    "timing_rules": [],
+    "guidance_context": [],
+    "authority_blockers": [
+      {
+        "id": "U-AUTH",
+        "summary": "Required live legal and guidance captures are unverified",
+        "evidence_ids": [
+          "SRC-EURLex",
+          "SRC-GUIDANCE"
+        ],
+        "owner": null,
+        "rationale": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "U-SCOPE",
+      "summary": "Live business source content and policy body are not verified",
+      "evidence_ids": [
+        "SRC-POLICY",
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": null,
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

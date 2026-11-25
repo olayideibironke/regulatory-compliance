@@ -1,0 +1,21 @@
+{
+  "id": "SRC-POLICY",
+  "summary": "Notion response did not expose verified policy content",
+  "evidence_ids": [],
+  "owner": null,
+  "rationale": null,
+  "source_role": "internal-policy",
+  "authority": "internal-control",
+  "locator": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856",
+  "retrieved_at": "2026-11-25T20:58:11.372667Z",
+  "retrieval_status": "unverified",
+  "content_type": "text/html; charset=utf-8",
+  "version_metadata": {
+    "policy_version": "AI-POL-2026-08-15",
+    "context_revision": "RC-CONTEXT-2026-09-12-R1",
+    "observation_date": "2026-08-26",
+    "authoring_clarification_date": "2026-09-12"
+  },
+  "content_hash": null,
+  "local_reference": null
+}

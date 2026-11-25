@@ -1,0 +1,16 @@
+{
+  "id": "SRC-EVIDENCE",
+  "summary": "Incident Evidence Register retrieval requires runtime connector",
+  "evidence_ids": [],
+  "owner": null,
+  "rationale": null,
+  "source_role": "operational-record",
+  "authority": "operational-evidence",
+  "locator": "evidence",
+  "retrieved_at": "2026-11-25T20:58:11.372667Z",
+  "retrieval_status": "unverified",
+  "content_type": "text/html; charset=utf-8",
+  "version_metadata": null,
+  "content_hash": null,
+  "local_reference": null
+}

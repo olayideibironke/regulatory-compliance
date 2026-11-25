@@ -1,0 +1,16 @@
+{
+  "id": "SRC-GUIDANCE",
+  "summary": "Commission guidance retrieval requires runtime network",
+  "evidence_ids": [],
+  "owner": null,
+  "rationale": null,
+  "source_role": "official-guidance",
+  "authority": "advisory",
+  "locator": "https://digital-strategy.ec.europa.eu/",
+  "retrieved_at": "2026-11-25T21:16:26.870876Z",
+  "retrieval_status": "unverified",
+  "content_type": "text/html; charset=utf-8",
+  "version_metadata": null,
+  "content_hash": null,
+  "local_reference": null
+}

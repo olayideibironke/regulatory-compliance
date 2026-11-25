@@ -1,0 +1,2 @@
+impact_id,system_id,rule_ref,state,evidence_ids,reason,owner,proposed_action,proposed_due_date,approval_status
+IMP-BLOCKED,ALL,ARTICLE-50,unresolved,,Source capture unavailable,Legal/Operations,Obtain authorized source captures,,pending
