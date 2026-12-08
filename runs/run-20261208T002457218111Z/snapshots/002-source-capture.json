@@ -1,0 +1,168 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002457218111Z-002",
+  "run_id": "run-20261208T002457218111Z",
+  "stage": "source-capture",
+  "sequence": 2,
+  "created_at": "2026-12-08T00:25:01.866928Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002457218111Z-001",
+    "path": "runs/run-20261208T002457218111Z/snapshots/001-scope.json",
+    "sha256": "sha256:aeb5f1a199c4f74f39f6a4230f45ff4d7314ed2b015a69d06cdfba8b1b62e94e"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002457218111Z-001"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002457218111Z-002-state"
+  ],
+  "state": {
+    "sources": [
+      {
+        "id": "SRC-POLICY",
+        "summary": "Notion HTML captured but recognizable policy body/version not visible",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "internal-policy",
+        "authority": "internal-control",
+        "locator": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856",
+        "retrieved_at": "2026-12-08T00:24:57.518372Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": {
+          "etag": "W/\"21adf76e7aec9028fa61f6bb81781afe\"",
+          "last_modified": "Mon, 07 Dec 2026 22:04:52 GMT",
+          "http_status": 200,
+          "final_url": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856"
+        },
+        "content_hash": "sha256:37a73ec1ecdb944f13454933a9c9d4ff09195665ffacef9fcb5fcb460e60bfc9",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-POLICY-37a73ec1ecdb944f.html"
+      },
+      {
+        "id": "SRC-SYSTEMS",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/10ky745H_1h9XbGCXPJsiRp5yfdeU08TZtmrsCMinGgU/export?format=csv",
+        "retrieved_at": "2026-12-08T00:24:58.083006Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-0k-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/66a4mg4ah9bhul3bsgv3aj01ag/1796689495000/116538737177717635516/*/10ky745H_1h9XbGCXPJsiRp5yfdeU08TZtmrsCMinGgU"
+        },
+        "content_hash": "sha256:5ccd555dac9dc3af5a77d3206105fb093565865f7283abe43f5339dd46ed8a80",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-SYSTEMS-5ccd555dac9dc3af.csv",
+        "public_extract_path": "runs/run-20261208T002457218111Z/evidence-public/SRC-SYSTEMS.json",
+        "public_extract_sha256": "sha256:c1b238c3cdf33916ad4d2b18d6e6a361ba389f997c247f810232445c7e8096eb"
+      },
+      {
+        "id": "SRC-EVIDENCE",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/19BYZ68OSbsa1i9OfF6MzthrdC6q6mt6IWk6ucI8u7Rk/export?format=csv",
+        "retrieved_at": "2026-12-08T00:24:59.602861Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-10-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/fab1aqsu87744e3m6saprk756o/1796689495000/116538737177717635516/*/19BYZ68OSbsa1i9OfF6MzthrdC6q6mt6IWk6ucI8u7Rk"
+        },
+        "content_hash": "sha256:3dacdd595cbbdb17749bc879b01f197d2c5691ab5e2385aacef797ebdea7295b",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-EVIDENCE-3dacdd595cbbdb17.csv",
+        "public_extract_path": "runs/run-20261208T002457218111Z/evidence-public/SRC-EVIDENCE.json",
+        "public_extract_sha256": "sha256:d5586b79784c680e0a0cd2e3867e7ade35f5357d7c17596bbd69cc030dd78bc8"
+      },
+      {
+        "id": "SRC-CALENDAR",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/1xtXl_P7Yb9LaECZjjgtlyI-idoAJTAhH-1gQ4vQaCGA/export?format=csv",
+        "retrieved_at": "2026-12-08T00:25:00.291102Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-0o-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/gpova852qc8vc1k7d8vpdnrb4s/1796689495000/116538737177717635516/*/1xtXl_P7Yb9LaECZjjgtlyI-idoAJTAhH-1gQ4vQaCGA"
+        },
+        "content_hash": "sha256:cb3e2ba90e96733e5713102f0653dd02d0282be92058e60febe5af899926d8ab",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-CALENDAR-cb3e2ba90e96733e.csv",
+        "public_extract_path": "runs/run-20261208T002457218111Z/evidence-public/SRC-CALENDAR.json",
+        "public_extract_sha256": "sha256:490b14a10d9c29a3ec3f8eae3bd5d7b32eb0743039c437c373324a6311a3ea82"
+      },
+      {
+        "id": "SRC-EURLEX",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "binding-regulation",
+        "authority": "binding",
+        "locator": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+        "retrieved_at": "2026-12-08T00:25:01.522409Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/html; charset=UTF-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
+        },
+        "content_hash": "sha256:47b48d60f0f19b12e5da9e6a723b940d3dd39583804a9fe985ac0ef9a155fac7",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-EURLEX-47b48d60f0f19b12.html"
+      },
+      {
+        "id": "SRC-GUIDANCE",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "official-guidance",
+        "authority": "advisory",
+        "locator": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+        "retrieved_at": "2026-12-08T00:25:01.861576Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": {
+          "etag": "W/\"1796688024-gzip\"",
+          "last_modified": "Tue, 08 Dec 2026 00:00:24 GMT",
+          "http_status": 200,
+          "final_url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+        },
+        "content_hash": "sha256:79e5f54a9cfd2d9ed7df23d2c7aaf8fafa03349a740e94db9d029ffb2e5f20b2",
+        "local_reference": "runs/run-20261208T002457218111Z/captures/SRC-GUIDANCE-79e5f54a9cfd2d9e.html"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

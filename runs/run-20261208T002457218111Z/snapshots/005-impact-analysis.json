@@ -1,0 +1,233 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002457218111Z-005",
+  "run_id": "run-20261208T002457218111Z",
+  "stage": "impact-analysis",
+  "sequence": 5,
+  "created_at": "2026-12-08T00:25:01.868387Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002457218111Z-004",
+    "path": "runs/run-20261208T002457218111Z/snapshots/004-evidence-reconciliation.json",
+    "sha256": "sha256:dcc7d045601525dd745367efa7530b2e5fe4882ee0831573c3ab9817c910bee5"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002457218111Z-004"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002457218111Z-005-state"
+  ],
+  "state": {
+    "impacts": [
+      {
+        "id": "IMP-AI-001",
+        "summary": "Source-grounded initial review for AI-001: SYSTEMS record AI-001 at row 2; evidence records: 1; calendar records: 0. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 0
+      },
+      {
+        "id": "IMP-AI-002",
+        "summary": "Source-grounded initial review for AI-002: SYSTEMS record AI-002 at row 3; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-002",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-003",
+        "summary": "Source-grounded initial review for AI-003: SYSTEMS record AI-003 at row 4; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-003",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-004",
+        "summary": "Source-grounded initial review for AI-004: SYSTEMS record AI-004 at row 5; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-004",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-005",
+        "summary": "Source-grounded initial review for AI-005: SYSTEMS record AI-005 at row 6; evidence records: 2; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 2,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-006",
+        "summary": "Source-grounded initial review for AI-006: SYSTEMS record AI-006 at row 7; evidence records: 1; calendar records: 0. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-006",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 0
+      },
+      {
+        "id": "IMP-AI-007",
+        "summary": "Source-grounded initial review for AI-007: SYSTEMS record AI-007 at row 8; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-007",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-008",
+        "summary": "Source-grounded initial review for AI-008: SYSTEMS record AI-008 at row 9; evidence records: 2; calendar records: 2. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-008",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 2,
+        "existing_calendar_count": 2
+      }
+    ],
+    "unaffected_items": [],
+    "conflicts": [],
+    "unresolved_items": [
+      {
+        "id": "GAP-SRC-POLICY",
+        "summary": "Verify source availability, fields and versions: SRC-POLICY",
+        "evidence_ids": [
+          "SRC-POLICY"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

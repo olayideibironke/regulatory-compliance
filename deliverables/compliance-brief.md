@@ -1,7 +1,7 @@
 # Article 50 Regulatory Change Impact — review draft
 
 - Exercise as-of date: **2026-08-26**; retrieval attempts use actual UTC timestamps.
-- Run ID: `run-20261208T002116995638Z`
+- Run ID: `run-20261208T002457218111Z`
 - Status: **BLOCKED**; no compliance clearance or approval granted.
 - Scope: eight stated system IDs (AI-001 to AI-008), pending register verification.
 
@@ -28,7 +28,7 @@ Transparency provisions generally apply from 2 August 2026. A limited transition
 | SRC-SYSTEMS | operational-evidence | retrieved | sha256:5ccd555dac9dc3af5a77d3206105fb093565865f7283abe43f5339dd46ed8a80 |
 | SRC-EVIDENCE | operational-evidence | retrieved | sha256:3dacdd595cbbdb17749bc879b01f197d2c5691ab5e2385aacef797ebdea7295b |
 | SRC-CALENDAR | operational-evidence | retrieved | sha256:cb3e2ba90e96733e5713102f0653dd02d0282be92058e60febe5af899926d8ab |
-| SRC-EURLEX | binding | retrieved | sha256:a17f87a17c17f184a3b7317e8ec604f6785770c56b55efc5127ee59e215cda94 |
+| SRC-EURLEX | binding | retrieved | sha256:47b48d60f0f19b12e5da9e6a723b940d3dd39583804a9fe985ac0ef9a155fac7 |
 | SRC-GUIDANCE | advisory | retrieved | sha256:79e5f54a9cfd2d9ed7df23d2c7aaf8fafa03349a740e94db9d029ffb2e5f20b2 |
 
 ## System impact assessment
