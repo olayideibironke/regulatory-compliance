@@ -82,8 +82,16 @@ def record(source, root, opener=urlopen):
         ext = ".csv" if csv_expected else ".html" if html else ".bin"
         dest = root / (source["id"] + "-" + hashlib.sha256(data).hexdigest()[:16] + ext)
         dest.write_bytes(data)
-        result.update(retrieval_status="retrieved", summary="Captured response bytes (claims require field-level verification)",
-                      content_hash=digest(data), local_reference=str(dest))
+        if source["id"] == "SRC-POLICY" and not any(
+                marker in data.lower() for marker in (b"ai-pol-2026", b"policy_version", b"disclosure rules", b"article 50")):
+            result.update(
+                retrieval_status="unverified",
+                summary="Notion HTML captured but recognizable policy body/version not visible",
+                content_hash=digest(data), local_reference=str(dest))
+        else:
+            result.update(retrieval_status="retrieved",
+                          summary="Captured response bytes (claims require field-level verification)",
+                          content_hash=digest(data), local_reference=str(dest))
     except (HTTPError, URLError, TimeoutError, OSError, ValueError) as error:
         result.update(summary="Retrieval unavailable: " + type(error).__name__,
                       version_metadata={"error_type": type(error).__name__})
