@@ -74,12 +74,18 @@ def validate(args):
   for i,(p,d) in enumerate(snapshots):
    if d.get('sequence') != i+1 or d.get('stage') != STAGES[i][0]: errors.append({'kind':'order','file':p.name,'message':'stage order or sequence is incorrect'})
    if i:
-    pre=d.get('predecessor') or {}; pp=ROOT/pre.get('path','')
-    if not pp.exists(): pp=run_root/pre.get('path','')
+    pre=d.get('predecessor') or {}
+    # Old Windows snapshots stored backslash paths. Resolve into the selected
+    # run, including copied runs used for tampering regression tests.
+    original=pathlib.Path(str(pre.get('path','')).replace(chr(92),'/'))
+    pp=run_root/'snapshots'/original.name
+    if not pp.exists(): pp=ROOT/original
     if not pp.exists(): errors.append({'kind':'predecessor_path','file':p.name,'message':'predecessor path does not exist'})
     else:
      actual='sha256:'+hashlib.sha256(pp.read_bytes()).hexdigest()
      if actual != pre.get('sha256'): errors.append({'kind':'predecessor_hash','file':p.name,'message':f'expected {pre.get("sha256")}, actual {actual}'})
+     if i and pre.get('snapshot_id') != snapshots[i-1][1].get('snapshot_id'):
+      errors.append({'kind':'predecessor_id','file':p.name,'message':'wrong immediately preceding snapshot'})
  out_checks=[]
  for name in ['impact-register.csv','compliance-brief.md','action-calendar.ics']:
   p=deliverables/name; ok=p.exists() and p.stat().st_size>0; out_checks.append({'file':name,'valid':ok});
