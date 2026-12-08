@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .source_capture import DISCLOSED, capture_all, timestamp
+from .reconcile import reconcile
 
 STAGES = [
     "scope", "source-capture", "authority-and-timing",
@@ -69,11 +70,13 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         if source.get("local_reference"):
             source["local_reference"] = relative(source["local_reference"], repo)
     source_by_id = {s["id"]: s for s in sources}
+    reconciled = reconcile(sources, repo)
     retrieved = {s["id"] for s in sources if s["retrieval_status"] == "retrieved"}
     blockers = [
         rec("GAP-" + s["id"], "Verify source availability, fields and versions: " + s["id"],
             [s["id"]], "Source owner") for s in sources if s["id"] not in retrieved
     ]
+    blockers.extend(reconciled["issues"])
     if len(retrieved) < len(sources):
         status = "blocked"
     else:
@@ -95,13 +98,27 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             ["SRC-EURLEX"] if legal else [], "Legal", "Date is conditional on placement on market and provision"),
     ]
     impacts = [
-        rec("IMP-" + sid, "The Article 50 effect on " + sid + " is unresolved pending its true system and evidence records",
-            [s for s in ("SRC-SYSTEMS", "SRC-EVIDENCE", "SRC-POLICY") if s in retrieved],
-            "System owner", state="unresolved", system_id=sid, rule_refs=[r[0] for r in RULES])
+        rec("IMP-" + sid,
+            ("Source-grounded initial review for " + sid
+             + ": " + next((f.get("summary", "") for f in reconciled["system_facts"]
+                            if f["system_id"] == sid), "SYSTEMS record missing")
+             + "; evidence records: " + str(reconciled["evidence_by_sid"].get(sid, 0))
+             + "; calendar records: " + str(reconciled["calendar_by_sid"].get(sid, 0))
+             + ". Legal impact unresolved until policy and statutory applicability are verified."),
+            [ref for ref in ("SRC-SYSTEMS", "SRC-EVIDENCE", "SRC-CALENDAR", "SRC-POLICY")
+             if ref in retrieved],
+            "System owner", state="unresolved", system_id=sid, rule_refs=[r[0] for r in RULES],
+            system_record_available=any(f["system_id"] == sid for f in reconciled["system_facts"]),
+            incident_record_count=reconciled["evidence_by_sid"].get(sid, 0),
+            existing_calendar_count=reconciled["calendar_by_sid"].get(sid, 0))
         for sid in SYSTEM_IDS
     ]
     actions = [
-        rec("ACT-" + sid, "Ask the owner of " + sid + " to verify AI use, provider/deployer role, exposed users, notices, human review and incident proof",
+        rec("ACT-" + sid,
+            ("Review existing calendar entries and request verification of " + sid
+             if reconciled["calendar_by_sid"].get(sid, 0)
+             else "Request source-grounded owner review for " + sid)
+            + ": AI use, provider/deployer role, exposed users, notices, human review and incidents",
             ["SRC-SYSTEMS", "SRC-EVIDENCE"], "System owner",
             "Action is a draft request; no action, notification or remediation has been carried out")
         for sid in SYSTEM_IDS
@@ -167,10 +184,28 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         "",
         "## System impact assessment",
         "Each of AI-001 through AI-008 is **unresolved**, not compliant, "
-        "non-compliant, or unaffected, until source-level facts are reconciled.",
-        "For each system verify its actual use, users, provider/deployer role, "
+        "non-compliant, or unaffected, until policy, exception and Legal "
+        "interpretation have been reconciled against the captured company evidence.",
+        "For each system verify actual use, users, provider/deployer role, "
         "notice/disclosure state, synthetic content, known incidents, "
         "human-review path, exceptions and supporting evidence.",
+        "The system-specific row summaries below reflect real captured CSV rows "
+        "without copying sensitive owner/contact or incident narratives.",
+        "",
+        "| System | Provider role | Deployer role | Output | Notice | Human review | Evidence status | Incidents | Calendar items |",
+        "| --- | --- | --- | --- | --- | --- | --- | ---: | ---: |",
+    ])
+    for sid in SYSTEM_IDS:
+        f = next((x for x in reconciled["system_facts"] if x["system_id"] == sid), {})
+        safe = lambda key: str(f.get(key) or "unknown").replace("|", "/").replace("\\n", " ")[:60]
+        lines.append(
+            "| " + sid + " | " + safe("provider_role") + " | " + safe("deployer_role")
+            + " | " + safe("output_type") + " | " + safe("current_notice")
+            + " | " + safe("human_review") + " | " + safe("evidence_status")
+            + " | " + str(reconciled["evidence_by_sid"].get(sid, 0))
+            + " | " + str(reconciled["calendar_by_sid"].get(sid, 0)) + " |"
+        )
+    lines.extend([
         "",
         "## Decisions, owner requests and propagation",
         "Legal owns final statutory interpretation; Operations owns scheduling, "
@@ -208,9 +243,11 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
          "guidance_context": [rec("GUIDANCE-01", "Commission guidance is advisory and date-sensitive",
                                  ["SRC-GUIDANCE"] if guidance else [], "Legal")],
          "authority_blockers": blockers},
-        {"system_facts": [], "policy_controls": [], "incident_evidence": [],
+        {"system_facts": reconciled["system_facts"],
+         "policy_controls": [], "incident_evidence": reconciled["incident_evidence"],
+         "calendar_records": reconciled["calendar_records"],
          "conflicts": [], "evidence_gaps": blockers +
-         [rec("GAP-FACTS", "Captured content has not been reconciled to system-level facts", list(retrieved), "System owner")]},
+         [rec("GAP-FACTS", "Source records require final policy, exception and Legal reconciliation", list(retrieved), "System owner")]},
         {"impacts": impacts, "unaffected_items": [], "conflicts": [],
          "unresolved_items": blockers},
         {"proposed_actions": actions, "approval_requirements": approvals,
