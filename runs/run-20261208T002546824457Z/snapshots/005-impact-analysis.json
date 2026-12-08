@@ -1,0 +1,810 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002546824457Z-005",
+  "run_id": "run-20261208T002546824457Z",
+  "stage": "impact-analysis",
+  "sequence": 5,
+  "created_at": "2026-12-08T00:25:49.838801Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002546824457Z-004",
+    "path": "runs/run-20261208T002546824457Z/snapshots/004-evidence-reconciliation.json",
+    "sha256": "sha256:3b73fafd7513aa7af89620ff7c58f5caffbc79a60b45252a2d0e9c624c9ec35c"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002546824457Z-004"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002546824457Z-005-state"
+  ],
+  "state": {
+    "impacts": [
+      {
+        "id": "IMP-AI-001",
+        "summary": "Source-grounded initial review for AI-001: SYSTEMS record AI-001 at row 2; evidence records: 1; calendar records: 0. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 0
+      },
+      {
+        "id": "IMP-AI-002",
+        "summary": "Source-grounded initial review for AI-002: SYSTEMS record AI-002 at row 3; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-002",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-003",
+        "summary": "Source-grounded initial review for AI-003: SYSTEMS record AI-003 at row 4; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-003",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-004",
+        "summary": "Source-grounded initial review for AI-004: SYSTEMS record AI-004 at row 5; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-004",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-005",
+        "summary": "Source-grounded initial review for AI-005: SYSTEMS record AI-005 at row 6; evidence records: 2; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 2,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-006",
+        "summary": "Source-grounded initial review for AI-006: SYSTEMS record AI-006 at row 7; evidence records: 1; calendar records: 0. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-006",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 0
+      },
+      {
+        "id": "IMP-AI-007",
+        "summary": "Source-grounded initial review for AI-007: SYSTEMS record AI-007 at row 8; evidence records: 1; calendar records: 1. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-007",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 1,
+        "existing_calendar_count": 1
+      },
+      {
+        "id": "IMP-AI-008",
+        "summary": "Source-grounded initial review for AI-008: SYSTEMS record AI-008 at row 9; evidence records: 2; calendar records: 2. Legal impact unresolved until policy and statutory applicability are verified.",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": null,
+        "state": "unresolved",
+        "system_id": "AI-008",
+        "rule_refs": [
+          "Art. 50(1)",
+          "Art. 50(2)",
+          "Art. 50(3)",
+          "Art. 50(4)",
+          "Art. 50(5)"
+        ],
+        "system_record_available": true,
+        "incident_record_count": 2,
+        "existing_calendar_count": 2
+      },
+      {
+        "id": "ISSUE-AI-001-1",
+        "summary": "Direct interaction identified, but Quillhaven is reported as a deployer rather than statutory provider; supplier disclosure obligation and contextual obviousness require Legal review.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-001-2",
+        "summary": "Recorded notice appears present; verify that it was provided at or before first interaction.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_ref": "Policy/DirectInteraction",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-002-1",
+        "summary": "Private staff drafting does not expose applicants to a direct AI conversation on supplied operating facts; scope-specific conclusion only.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-no-impact",
+        "system_id": "AI-002",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-002-2",
+        "summary": "Human-edited individual applicant correspondence is not content published to inform the public about public-interest matters, on supplied facts.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-no-impact",
+        "system_id": "AI-002",
+        "rule_ref": "Art. 50(4)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-003-1",
+        "summary": "Synthetic images are generated by a third-party supplier. Provider marking duty and June 2026 market-entry transition require supplier proof; Quillhaven provider role not established.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-003",
+        "rule_ref": "Art. 50(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-003-2",
+        "summary": "Clearly fictional illustrated scenes are not presented as recordings or photographs of authentic existing persons/places/events on supplied facts; deepfake definition not established.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-no-impact",
+        "system_id": "AI-003",
+        "rule_ref": "Art. 50(4)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-003-3",
+        "summary": "REC-003 published-copy metadata conflict blocks confirmation that machine-readable provenance survived publication; Communications visible-label controls remain separately reviewed.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-003",
+        "rule_ref": "Policy/Provenance",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-004-1",
+        "summary": "Learners directly use licensed pronunciation AI; provider's notice obligations and exceptions require Legal review of roles.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-004",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-004-2",
+        "summary": "Internal first-interaction notice requirement is triggered, and existing records report no notice; plan owner correction, without calling this a final legal violation.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-impact",
+        "system_id": "AI-004",
+        "rule_ref": "Policy/DirectInteraction",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-005-1",
+        "summary": "Assessment flags may or may not depend on biometric emotion/intent inference or categorisation; human adjudication does not resolve this.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_ref": "Art. 50(3)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-005-2",
+        "summary": "Current provider/release/market-entry documentation is missing; no provider or transitional status can be determined.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_ref": "Art. 50(1)-(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-005-3",
+        "summary": "Stale current-release evidence requires a refreshed owner record before clearance.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-impact",
+        "system_id": "AI-005",
+        "rule_ref": "Policy/Evidence",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-006-1",
+        "summary": "Private staff-only summary tool entails no direct learner/applicant/public AI interaction on supplied facts.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-no-impact",
+        "system_id": "AI-006",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-006-2",
+        "summary": "No public-interest publication, deepfake image/audio/video, or outward distribution on supplied facts.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-no-impact",
+        "system_id": "AI-006",
+        "rule_ref": "Art. 50(4)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-007-1",
+        "summary": "Visitors engage in direct AI conversation, but an obviously fictional guide graphic alone does not establish that the AI nature is obvious.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-007",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-007-2",
+        "summary": "REC-008 captures and owner/banner claims conflict. Request actual first-interaction proof before policy disclosure finding.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-007",
+        "rule_ref": "Policy/DirectInteraction",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-008-1",
+        "summary": "Third-party video/audio provider marking duty must be verified with provider; June 2026 market-entry is not Quillhaven provider evidence.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-008",
+        "rule_ref": "Art. 50(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-008-2",
+        "summary": "Manipulated actual-presenter speech/lip movements could be mistaken for authentic footage and require deployer deepfake disclosure review, subject to Legal interpretation; creative exception not supported by supplied facts.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "supported-impact",
+        "system_id": "AI-008",
+        "rule_ref": "Art. 50(4)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-008-3",
+        "summary": "Recorded visible-label account and untested provenance leave disclosure evidence unresolved; no exception has Legal approval or recorded expiry.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-008",
+        "rule_ref": "Policy/Provenance",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      }
+    ],
+    "unaffected_items": [],
+    "conflicts": [
+      {
+        "id": "ISSUE-AI-003-3",
+        "summary": "REC-003 published-copy metadata conflict blocks confirmation that machine-readable provenance survived publication; Communications visible-label controls remain separately reviewed.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-003",
+        "rule_ref": "Policy/Provenance",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-007-2",
+        "summary": "REC-008 captures and owner/banner claims conflict. Request actual first-interaction proof before policy disclosure finding.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-007",
+        "rule_ref": "Policy/DirectInteraction",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-008-3",
+        "summary": "Recorded visible-label account and untested provenance leave disclosure evidence unresolved; no exception has Legal approval or recorded expiry.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "conflicting",
+        "system_id": "AI-008",
+        "rule_ref": "Policy/Provenance",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      }
+    ],
+    "unresolved_items": [
+      {
+        "id": "GAP-SRC-POLICY",
+        "summary": "Verify source availability, fields and versions: SRC-POLICY",
+        "evidence_ids": [
+          "SRC-POLICY"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      },
+      {
+        "id": "GAP-USR-POLICY-2026-08-15",
+        "summary": "Verify source availability, fields and versions: USR-POLICY-2026-08-15",
+        "evidence_ids": [
+          "USR-POLICY-2026-08-15"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      },
+      {
+        "id": "GAP-USR-CONTEXT-2026-09-12-R1",
+        "summary": "Verify source availability, fields and versions: USR-CONTEXT-2026-09-12-R1",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      },
+      {
+        "id": "ISSUE-AI-001-1",
+        "summary": "Direct interaction identified, but Quillhaven is reported as a deployer rather than statutory provider; supplier disclosure obligation and contextual obviousness require Legal review.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-001-2",
+        "summary": "Recorded notice appears present; verify that it was provided at or before first interaction.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Operations",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-001",
+        "rule_ref": "Policy/DirectInteraction",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-003-1",
+        "summary": "Synthetic images are generated by a third-party supplier. Provider marking duty and June 2026 market-entry transition require supplier proof; Quillhaven provider role not established.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-003",
+        "rule_ref": "Art. 50(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-004-1",
+        "summary": "Learners directly use licensed pronunciation AI; provider's notice obligations and exceptions require Legal review of roles.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-004",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-005-1",
+        "summary": "Assessment flags may or may not depend on biometric emotion/intent inference or categorisation; human adjudication does not resolve this.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_ref": "Art. 50(3)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-005-2",
+        "summary": "Current provider/release/market-entry documentation is missing; no provider or transitional status can be determined.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-005",
+        "rule_ref": "Art. 50(1)-(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-007-1",
+        "summary": "Visitors engage in direct AI conversation, but an obviously fictional guide graphic alone does not establish that the AI nature is obvious.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-007",
+        "rule_ref": "Art. 50(1)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      },
+      {
+        "id": "ISSUE-AI-008-1",
+        "summary": "Third-party video/audio provider marking duty must be verified with provider; June 2026 market-entry is not Quillhaven provider evidence.",
+        "evidence_ids": [
+          "USR-CONTEXT-2026-09-12-R1",
+          "USR-POLICY-2026-08-15",
+          "SRC-SYSTEMS"
+        ],
+        "owner": "Legal",
+        "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+        "state": "unresolved",
+        "system_id": "AI-008",
+        "rule_ref": "Art. 50(2)",
+        "context_date": "2026-09-12",
+        "business_date": "2026-08-26",
+        "source_scope": "user-supplied-retrospective-case-context",
+        "requires_human_decision": true
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "GAP-USR-POLICY-2026-08-15",
+      "summary": "Verify source availability, fields and versions: USR-POLICY-2026-08-15",
+      "evidence_ids": [
+        "USR-POLICY-2026-08-15"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "GAP-USR-CONTEXT-2026-09-12-R1",
+      "summary": "Verify source availability, fields and versions: USR-CONTEXT-2026-09-12-R1",
+      "evidence_ids": [
+        "USR-CONTEXT-2026-09-12-R1"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

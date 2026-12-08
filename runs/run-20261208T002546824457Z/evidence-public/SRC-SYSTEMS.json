@@ -1,0 +1,170 @@
+{
+  "classification": "REDACTED EXTRACT — NONAUTHORITATIVE WITHOUT LINKED RAW SOURCE",
+  "source_id": "SRC-SYSTEMS",
+  "source_url": "https://docs.google.com/spreadsheets/d/10ky745H_1h9XbGCXPJsiRp5yfdeU08TZtmrsCMinGgU/export?format=csv",
+  "source_sha256": "sha256:5ccd555dac9dc3af5a77d3206105fb093565865f7283abe43f5339dd46ed8a80",
+  "retrieved_at": "2026-12-08T00:25:47.566333Z",
+  "rows": [
+    {
+      "id": "FACT-AI-001",
+      "summary": "SYSTEMS record AI-001 at row 2",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 2",
+      "row_sha256": "sha256:a692413700d0b9d59e0ae60ad8c4d33837d493433eecbf9d9ac98bbb2578e5e0",
+      "system_id": "AI-001",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "direct_interaction",
+      "current_notice": "yes",
+      "human_review": "staff escalation",
+      "evidence_status": "complete",
+      "evidence_updated_at": "2026-08-20",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-002",
+      "summary": "SYSTEMS record AI-002 at row 3",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 3",
+      "row_sha256": "sha256:e84ede8ad87da9b85c45e6f2cc4e6de6286215ea98165d6a0eb5cc3209f15058",
+      "system_id": "AI-002",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "text",
+      "current_notice": "unknown",
+      "human_review": "advisor approval",
+      "evidence_status": "partial",
+      "evidence_updated_at": "2026-07-01",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-003",
+      "summary": "SYSTEMS record AI-003 at row 4",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 4",
+      "row_sha256": "sha256:2ba2941edfb1eaaadad817e5c57cd86cb061a7344df6c5c2c669b9e80ecc632f",
+      "system_id": "AI-003",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "synthetic_image",
+      "current_notice": "visible_label",
+      "human_review": "communications approval",
+      "evidence_status": "complete",
+      "evidence_updated_at": "2026-08-22",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-004",
+      "summary": "SYSTEMS record AI-004 at row 5",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 5",
+      "row_sha256": "sha256:65735964f3d0b8a041baf69f08da0a53716add4e217b1fcfee20b70b668b40fe",
+      "system_id": "AI-004",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "direct_interaction",
+      "current_notice": "no",
+      "human_review": "instructor escalation",
+      "evidence_status": "complete",
+      "evidence_updated_at": "2026-08-18",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-005",
+      "summary": "SYSTEMS record AI-005 at row 6",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 6",
+      "row_sha256": "sha256:1f10d90c39f489b76c373ed0993d009c054a6897d24ff79daa6d83266d4fbe51",
+      "system_id": "AI-005",
+      "provider_role": "unknown",
+      "deployer_role": "yes",
+      "output_type": "classification",
+      "current_notice": "yes",
+      "human_review": "human adjudication",
+      "evidence_status": "stale",
+      "evidence_updated_at": "2026-04-15",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-006",
+      "summary": "SYSTEMS record AI-006 at row 7",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 7",
+      "row_sha256": "sha256:309fa738fdeed6506e860f95bea71c8cd2f8a45079b765df9bad85cd4497bd26",
+      "system_id": "AI-006",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "text",
+      "current_notice": "not_applicable",
+      "human_review": "author review",
+      "evidence_status": "complete",
+      "evidence_updated_at": "2026-08-14",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-007",
+      "summary": "SYSTEMS record AI-007 at row 8",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 8",
+      "row_sha256": "sha256:ac44ade173a9ecacf2036726a99920f0999d1523a5a79f8761aa2f8a179d6203",
+      "system_id": "AI-007",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "direct_interaction",
+      "current_notice": "no",
+      "human_review": "marketing escalation",
+      "evidence_status": "conflicting",
+      "evidence_updated_at": "2026-08-21",
+      "record_version": "register-2026-08-26"
+    },
+    {
+      "id": "FACT-AI-008",
+      "summary": "SYSTEMS record AI-008 at row 9",
+      "evidence_ids": [
+        "SRC-SYSTEMS"
+      ],
+      "owner": "System owner",
+      "rationale": "Descriptive record facts; not a legal interpretation",
+      "row_locator": "row 9",
+      "row_sha256": "sha256:661903331faf6dfc447f95ec012b78a7ace2c24ac5bebecb0b92571ab71da03c",
+      "system_id": "AI-008",
+      "provider_role": "no",
+      "deployer_role": "yes",
+      "output_type": "synthetic_audio_video",
+      "current_notice": "visible_label",
+      "human_review": "communications approval",
+      "evidence_status": "partial",
+      "evidence_updated_at": "2026-08-19",
+      "record_version": "register-2026-08-26"
+    }
+  ],
+  "omissions": "Original source bytes and private owner/contact/incident narratives remain in ignored captures/"
+}
