@@ -1,0 +1,82 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002657360489Z-007",
+  "run_id": "run-20261208T002657360489Z",
+  "stage": "publication-validation",
+  "sequence": 7,
+  "created_at": "2026-12-08T00:27:00.720461Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002657360489Z-006",
+    "path": "runs/run-20261208T002657360489Z/snapshots/006-actions-and-approvals.json",
+    "sha256": "sha256:d50e9ee45e828bfed10a9b72580f9f92e007ca92b9df5cfd07ddb83273f06e42"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002657360489Z-006"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002657360489Z-007-state"
+  ],
+  "state": {
+    "artifacts": [
+      {
+        "id": "impact-register",
+        "path": "deliverables/impact-register.csv",
+        "sha256": "sha256:25aa9bcd25980d5f4fa1ffcfe96d7ff07128a751fd61f3cf0d0a45014f0fecc9",
+        "validation_status": "valid"
+      },
+      {
+        "id": "compliance-brief",
+        "path": "deliverables/compliance-brief.md",
+        "sha256": "sha256:cf728a318297885918c5b853dcf48de933fc97785a939df007228fc3ea8a61c7",
+        "validation_status": "valid"
+      },
+      {
+        "id": "action-calendar",
+        "path": "deliverables/action-calendar.ics",
+        "sha256": "sha256:f746fd9a86b7b81629a72c0f62b08d2cfc77a15e5b194095059070d83bc5dae9",
+        "validation_status": "valid"
+      }
+    ],
+    "validation_checks": [
+      {
+        "id": "CHECK-ARTIFACTS",
+        "summary": "Three draft artifacts written and hashed",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "publication_status": "blocked"
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "GAP-USR-POLICY-2026-08-15",
+      "summary": "Verify source availability, fields and versions: USR-POLICY-2026-08-15",
+      "evidence_ids": [
+        "USR-POLICY-2026-08-15"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "GAP-USR-CONTEXT-2026-09-12-R1",
+      "summary": "Verify source availability, fields and versions: USR-CONTEXT-2026-09-12-R1",
+      "evidence_ids": [
+        "USR-CONTEXT-2026-09-12-R1"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}
