@@ -23,10 +23,12 @@ class ValidationCliTests(unittest.TestCase):
         shutil.copytree(RUN, temp / "run")
         return temp, temp / "run"
 
-    def test_cli_accepts_run_root_schema_and_deliverables(self):
+    def test_legacy_run_flags_actual_invalid_predecessor_hashes(self):
+        # The original November snapshots contain mismatched hashes.
+        # Do not weaken the validator or pretend this historic run is valid.
         result = self.invoke(RUN)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn('"valid": true', result.stdout)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('predecessor_hash', result.stdout)
         self.assertIn('001-scope.json', result.stdout)
         self.assertIn('007-publication-validation.json', result.stdout)
 
