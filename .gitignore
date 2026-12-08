@@ -3,3 +3,8 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Source captures may contain confidential or personal company information.
+# Keep raw evidence in the local run directory only; never push it to a public repo.
+runs/*/captures/
+runs/*/sources/raw/
