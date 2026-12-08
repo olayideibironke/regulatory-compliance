@@ -92,3 +92,43 @@ reported Tacitt score (69/100) has **not** been reassessed in this workflow.
 
 The Agent Skill instructions are at
 [`skill/regulatory-change-impact/SKILL.md`](skill/regulatory-change-impact/SKILL.md).
+
+## December 7 follow-up: user-supplied case policy and retrospective context
+
+The learner supplied the full policy and operating-context text directly in chat.
+The verbatim case text is preserved as
+[`evidence/USER_SUPPLIED_POLICY_FULL.md`](evidence/USER_SUPPLIED_POLICY_FULL.md),
+with a provenance-aware summary at
+[`evidence/USER_SUPPLIED_POLICY_CONTEXT.md`](evidence/USER_SUPPLIED_POLICY_CONTEXT.md).
+The policy version is `AI-POL-2026-08-15`. The supplemental operating-context
+revision is `RC-CONTEXT-2026-09-12-R1`; it was authored on **September 12,
+2026** about the **August 26, 2026** observation date. Its content may help
+interpret the case retrospectively but must **not** be mislabeled as an August
+26 contemporaneous capture.
+
+The review script records the two user-supplied evidence IDs separately from
+the original Notion URL's retrieval status. In particular, downloading a
+generic Notion HTML page does **not** verify the policy body. Every assessment
+remains for Legal and Operations review, and existing dates and system evidence
+states are preserved rather than silently changed.
+
+This supplemental text enables specific, conditional impact-register findings
+instead of eight undifferentiated unknowns. Examples include AI-004's
+missing internal first-interaction notice; AI-007's REC-008 notice/capture
+conflict; AI-003's REC-003 published-copy provenance conflict; AI-005's
+unknown biometric function, supplier and market-entry status; and AI-008's
+potentially authentic-looking altered presenter videos and unapproved exception.
+AI-002 and AI-006 are private staff use under the stated context. These are
+**scoped preliminary findings**, not final regulatory compliance certificates.
+
+The supplied company context distinguishes licensed third-party supplier
+products from Quillhaven's deployer role for seven systems, and records
+June 1, 2026 EU market entry for the licensed AI-003/008 generator products.
+Whether Article 50(2)'s transitional deadline concerns their suppliers is a
+separate Legal verification question; these dates must not be converted into
+provider duties for Quillhaven without additional evidence.
+
+The updated runner writes a rule-specific register and links each finding to
+source IDs, while retaining policy gaps, evidence conflicts, approvals pending,
+the original interviewer export and the unchanged schema. Do not publish a
+final Legal opinion or treat automated tests as an approval.
