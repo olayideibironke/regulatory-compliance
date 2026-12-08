@@ -25,3 +25,70 @@ Create the Skill, implementation and outputs described in the formal assignment.
 - Use an Agent Skills-capable coding environment. Choose and document your implementation runtime and dependencies; no runtime or install command is supplied here.
 - Follow the [shared course guide for session capture](https://classroom.google.com/c/ODcyMjA4NTkwNDk2/m/ODc0NzI2NzQzMzQ2/details) and verify capture is active before implementation. Keep credentials out of the repository.
 - Meet the [stakeholder](https://work-sim.catalyte.ai/s/project-b-regulatory-compliance) to understand the work and relevant business sources. Read those online sources through their intended access route; an unavailable source is not permission to substitute repository data.
+
+## Challenge B revision — live-source audit and Article 50 review (December 2026)
+
+**The original learner interview and the provided `snapshot.schema.json` are unchanged.**
+Unlike the earlier blocked stub, the revised workflow attempts the actual four source
+URLs disclosed in that interview:
+
+- `POLICY`: original stakeholder Notion policy
+- `SYSTEMS`: AI system register Google Sheet
+- `EVIDENCE`: incident and disclosure-evidence Google Sheet
+- `CALENDAR`: compliance actions Google Sheet
+
+The runner also attempts the authoritative EUR-Lex EU AI Act text and European
+Commission guidance. It records attempted URLs, actual retrieval timestamps, HTTP
+metadata and SHA-256 hashes if content is captured. HTTP login pages and network
+failures are **not** counted as verified evidence. Commission guidance and later
+changes must not be confused with binding law effective on the **26 August 2026**
+exercise date. Article 50 is treated as a **review hypothesis** until the source
+text, policy and system evidence have been reconciled by the appropriate owners.
+
+The former November snapshots are retained unchanged for audit. Their predecessor
+hashes do not validate reliably; the updated validator reports this fact instead
+of silently marking the original run valid.
+
+### One end-to-end execution
+
+Use Python **3.12** with the dependencies in `requirements.txt`:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m regulatory_compliance.cli run
+```
+
+The runner prints a unique `run_id`. Validate the generated review using:
+
+```powershell
+python -m regulatory_compliance.cli validate --run-root runs/<run_id>
+```
+
+**Do not type the angle-bracket placeholder literally**: substitute the real
+run ID from the previous command. The script writes seven schema-linked
+snapshots, `deliverables/impact-register.csv`,
+`deliverables/compliance-brief.md`, and
+`deliverables/action-calendar.ics`, with no outgoing messages or calendar
+writes. Approval remains pending. The outputs remain blocked/partial when
+there are missing source facts; no system is declared compliant or unaffected
+without record-level evidence.
+
+### Privacy and honest limitations
+
+Real Sheets and Notion may require authorization or may not be reachable from
+a CI runner. Raw captured responses can contain confidential company or
+personal information. They are therefore saved **locally** under the run's
+`captures/` directory, which is ignored by git; do not commit these contents
+to this public repository. The code outputs redacted review drafts and
+source metadata rather than copying contact or incident details. A
+successful download alone does not prove policy/system compliance.
+
+The current review models unresolved cases for the eight system IDs,
+AI-001 through AI-008, until their real fields and conflicting evidence are
+verified. To fully close the assignment, a reviewer must reconcile those
+source records and confirm Legal and Operations decisions. The previously
+reported Tacitt score (69/100) has **not** been reassessed in this workflow.
+
+The Agent Skill instructions are at
+[`skill/regulatory-change-impact/SKILL.md`](skill/regulatory-change-impact/SKILL.md).
