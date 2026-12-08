@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -35,4 +35,17 @@ jobs:
           if git status --short | grep -E '(runs/.*/captures/|raw/)'; then
             echo "Private source capture unexpectedly tracked"
             exit 1
+          fi
+      - name: Commit sanitized, validated review package
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+        run: |
+          RUN=$(find runs -maxdepth 1 -type d -name 'run-20*' | sort | tail -n 1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deliverables/impact-register.csv deliverables/compliance-brief.md deliverables/action-calendar.ics
+          git add "$RUN/snapshots/"
+          if [ -d "$RUN/evidence-public" ]; then git add "$RUN/evidence-public/"; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish redacted Article 50 review and linked snapshots [skip ci]"
+            git push origin HEAD:main
           fi
