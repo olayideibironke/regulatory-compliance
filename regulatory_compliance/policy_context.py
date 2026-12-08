@@ -8,7 +8,7 @@ from collections import defaultdict
 
 POLICY_EVIDENCE_ID = "USR-POLICY-2026-08-15"
 CONTEXT_EVIDENCE_ID = "USR-CONTEXT-2026-09-12-R1"
-POLICY_PATH = "evidence/USER_SUPPLIED_POLICY_CONTEXT.md"
+POLICY_PATH = "evidence/USER_SUPPLIED_POLICY_FULL.md"
 
 # Each row is retrospective user-provided business context, not an invented
 # conclusion about the authoritative company source or legal compliance.
