@@ -44,7 +44,7 @@ class ContextTests(unittest.TestCase):
     def test_user_source_does_not_replace_unverified_notion(self):
         with tempfile.TemporaryDirectory() as temp:
             repo=Path(temp)
-            file=repo/"evidence/USER_SUPPLIED_POLICY_CONTEXT.md"
+            file=repo/"evidence/USER_SUPPLIED_POLICY_FULL.md"
             file.parent.mkdir()
             file.write_text("POLICY VERSION AI-POL-2026-08-15. September 12 context.")
             result=run_review(repo,run_id="test-case-provenance",
