@@ -20,6 +20,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run source-attempting review
         run: python -m regulatory_compliance.cli run
+      - name: Inspect source structure without printing private row values
+        run: |
+          RUN=$(find runs -maxdepth 1 -type d -name 'run-20*' | sort | tail -n 1)
+          python -m regulatory_compliance.inspect_sources --run-root "$RUN"
       - name: Validate latest seven-stage review
         run: |
           RUN=$(find runs -maxdepth 1 -type d -name 'run-20*' | sort | tail -n 1)
