@@ -12,6 +12,10 @@ from pathlib import Path
 
 from .source_capture import DISCLOSED, capture_all, timestamp
 from .reconcile import reconcile
+from .policy_context import (
+    POLICY_EVIDENCE_ID, CONTEXT_EVIDENCE_ID, POLICY_PATH,
+    assess_context, context_records, policy_records, reviewer_requests
+)
 
 STAGES = [
     "scope", "source-capture", "authority-and-timing",
@@ -69,6 +73,32 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
     for source in sources:
         if source.get("local_reference"):
             source["local_reference"] = relative(source["local_reference"], repo)
+    # User-supplied case text is a supplemental, retrospective source.
+    # Do not relabel it as a successful live Notion retrieval.
+    case_file = repo / POLICY_PATH
+    if case_file.is_file():
+        case_hash = filehash(case_file)
+        sources.extend([
+            rec(POLICY_EVIDENCE_ID,
+                "User-supplied internal AI policy copy; Notion version separately unverified",
+                source_role="internal-policy", authority="internal-control",
+                locator="user-provided text; " + POLICY_PATH, retrieved_at=timestamp(),
+                retrieval_status="unverified", content_type="text/markdown",
+                version_metadata={"policy_version":"AI-POL-2026-08-15",
+                                  "provided_as":"user-pasted-case-text",
+                                  "notion_capture_not_verified":True},
+                content_hash=case_hash, local_reference=POLICY_PATH),
+            rec(CONTEXT_EVIDENCE_ID,
+                "Retrospective Sept 12 authoring about August 26 operating circumstances",
+                source_role="other", authority="operational-evidence",
+                locator="user-provided text; " + POLICY_PATH, retrieved_at=timestamp(),
+                retrieval_status="unverified", content_type="text/markdown",
+                version_metadata={"context_revision":"RC-CONTEXT-2026-09-12-R1",
+                                  "business_observation_date":"2026-08-26",
+                                  "authored":"2026-09-12",
+                                  "retrospective":True},
+                content_hash=case_hash, local_reference=POLICY_PATH),
+        ])
     source_by_id = {s["id"]: s for s in sources}
     reconciled = reconcile(sources, repo)
     # Publish only permitted, redacted excerpts. Raw source bytes stay private
@@ -120,7 +150,7 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         rec("TIME-2026-12-02", "Pre-2-August-2026 Article 50(2) systems: assess 2 December 2026 transitional deadline",
             ["SRC-EURLEX"] if legal else [], "Legal", "Date is conditional on placement on market and provision"),
     ]
-    impacts = [
+    baseline_impacts = [
         rec("IMP-" + sid,
             ("Source-grounded initial review for " + sid
              + ": " + next((f.get("summary", "") for f in reconciled["system_facts"]
@@ -136,6 +166,11 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             existing_calendar_count=reconciled["calendar_by_sid"].get(sid, 0))
         for sid in SYSTEM_IDS
     ]
+    # Separate precise preliminary paragraph/policy findings from the baseline
+    # unresolved overall system reviews. Supporting text is retrospective and
+    # cannot become a final Legal decision or retroactive compliance certificate.
+    specific_impacts = assess_context(reconciled["system_facts"]) if case_file.is_file() else []
+    impacts = baseline_impacts + specific_impacts
     actions = [
         rec("ACT-" + sid,
             ("Review existing calendar entries and request verification of " + sid
@@ -146,6 +181,8 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             "Action is a draft request; no action, notification or remediation has been carried out")
         for sid in SYSTEM_IDS
     ]
+    if case_file.is_file():
+        actions.extend(reviewer_requests())
     # Preserve existing CALENDAR actions separately from proposed new work.
     for existing in reconciled["calendar_records"]:
         actions.append(rec(
@@ -178,10 +215,14 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         for impact in impacts:
             writer.writerow({
                 "impact_id": impact["id"], "system_id": impact["system_id"],
-                "rule_ref": "Article 50(1)-(5)", "state": impact["state"],
+                "rule_ref": impact.get("rule_ref", "Article 50(1)-(5)"),
+                "state": impact["state"],
                 "evidence_ids": json.dumps(impact["evidence_ids"]),
                 "reason": impact["summary"], "owner": impact["owner"],
-                "proposed_action": "Verify authoritative registry and request Legal/Operations review",
+                "proposed_action": (
+                    "Request Legal and Operations review of this scoped issue"
+                    if impact.get("rule_ref") else
+                    "Verify authoritative registry and request Legal/Operations review"),
                 "proposed_due_date": "", "approval_status": "pending"
             })
     lines = [
@@ -197,6 +238,9 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         "Advisory: [Commission guidance](" + SOURCE_URLS["SRC-GUIDANCE"] + ").",
         "Internal control: [policy](" + SOURCE_URLS["SRC-POLICY"] + ").",
         "Company system, incident and action-calendar records are operational evidence, not binding law.",
+        "Policy text and September 12 retrospective context were supplied by the learner, "
+        "not successfully retrieved from the disclosed Notion policy page; "
+        "original Notion retrieval status is preserved.",
         "Guidance published after the exercise date must be distinguished from as-of information.",
         "",
         "## Article 50 issue inventory — conditional legal review, not system findings",
@@ -240,6 +284,30 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             + " | " + str(reconciled["calendar_by_sid"].get(sid, 0)) + " |"
         )
     lines.extend([
+        "",
+        "## Retrospective policy-and-context impact assessment",
+        "The internal copy is AI-POL-2026-08-15. Context RC-CONTEXT-2026-09-12-R1 "
+        "was authored September 12 and describes the August 26 operating scenario; "
+        "it must not be passed off as contemporaneous August 26 proof.",
+        "Quillhaven's Dublin EU programme deployment and the distinct provider/deployer "
+        "roles matter. AI-001/002/003/004/006/007/008 are described as licensed "
+        "third-party products; AI-005's current-release provider role is unresolved.",
+        "The June 1, 2026 supplier market-entry dates for AI-003 and AI-008 "
+        "require attention to the conditional Article 50(2) transitional deadline "
+        "of December 2, 2026, rather than inventing a Quillhaven provider duty.",
+        "",
+        "| System | Rule or control | Preliminary state | Evidence-grounded issue |",
+        "| --- | --- | --- | --- |",
+    ])
+    for finding in specific_impacts:
+        lines.append("| " + finding["system_id"] + " | " + finding["rule_ref"]
+                     + " | " + finding["state"] + " | "
+                     + finding["summary"].replace("|", "/").replace("\\n", " ") + " |")
+    lines.extend([
+        "",
+        "Policy first-interaction disclosure, provenance, stale/conflicting evidence "
+        "and exception approvals remain distinct controls; a review finding "
+        "does not establish a legal violation or grant a statutory exemption.",
         "",
         "## Decisions, owner requests and propagation",
         "Legal owns final statutory interpretation; Operations owns scheduling, "
@@ -310,13 +378,17 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
          "guidance_context": [rec("GUIDANCE-01", "Commission guidance is advisory and date-sensitive",
                                  ["SRC-GUIDANCE"] if guidance else [], "Legal")],
          "authority_blockers": blockers},
-        {"system_facts": reconciled["system_facts"],
-         "policy_controls": [], "incident_evidence": reconciled["incident_evidence"],
+        {"system_facts": reconciled["system_facts"] + (
+            context_records() if case_file.is_file() else []),
+         "policy_controls": policy_records() if case_file.is_file() else [], "incident_evidence": reconciled["incident_evidence"],
          "calendar_records": reconciled["calendar_records"],
          "conflicts": [], "evidence_gaps": blockers +
          [rec("GAP-FACTS", "Source records require final policy, exception and Legal reconciliation", list(retrieved), "System owner")]},
-        {"impacts": impacts, "unaffected_items": [], "conflicts": [],
-         "unresolved_items": blockers},
+        {"impacts": impacts, "unaffected_items": [], "conflicts": [
+            x for x in specific_impacts if x["state"] == "conflicting"
+         ], "unresolved_items": blockers + [
+            x for x in specific_impacts if x["state"] == "unresolved"
+         ]},
         {"proposed_actions": actions, "approval_requirements": approvals,
          "escalations": blockers},
         {"artifacts": [artifact(p, repo) for p in files],
