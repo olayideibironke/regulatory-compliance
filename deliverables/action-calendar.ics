@@ -2,4 +2,84 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Quillhaven Academy//Article 50 Draft Review//EN
 METHOD:PUBLISH
+BEGIN:VEVENT
+UID:quillhaven-article50-act-001@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-004
+DESCRIPTION:Source CALENDAR ACT-001. Recorded status planned. Approval required operations. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-002@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260903
+DTEND;VALUE=DATE:20260904
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-007
+DESCRIPTION:Source CALENDAR ACT-002. Recorded status open. Approval required operations. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-003@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20260909
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-002
+DESCRIPTION:Source CALENDAR ACT-003. Recorded status open. Approval required legal. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-004@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-003
+DESCRIPTION:Source CALENDAR ACT-004. Recorded status open. Approval required operations. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-005@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260913
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-005
+DESCRIPTION:Source CALENDAR ACT-005. Recorded status open. Approval required legal. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-006@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260909
+DTEND;VALUE=DATE:20260910
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-008
+DESCRIPTION:Source CALENDAR ACT-006. Recorded status open. Approval required operations. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-007@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - AI-008
+DESCRIPTION:Source CALENDAR ACT-007. Recorded status blocked. Approval required legal. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
+BEGIN:VEVENT
+UID:quillhaven-article50-act-008@draft.quillhaven.example
+DTSTAMP:20261208T002120Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261003
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SUMMARY:DRAFT Article 50 action review - all systems
+DESCRIPTION:Source CALENDAR ACT-008. Recorded status scheduled. Approval required operations. Draft only. No action activated\, reminder or invitation sent.
+END:VEVENT
 END:VCALENDAR
