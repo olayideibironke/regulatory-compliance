@@ -1,0 +1,169 @@
+"""Article 50 and internal-control review of the user-supplied Quillhaven case.
+
+The September 12 context describes the August 26 facts retrospectively.
+This source is not a contemporaneous observation, not a live Notion capture,
+and cannot substitute for Legal's final interpretation.
+"""
+from collections import defaultdict
+
+POLICY_EVIDENCE_ID = "USR-POLICY-2026-08-15"
+CONTEXT_EVIDENCE_ID = "USR-CONTEXT-2026-09-12-R1"
+POLICY_PATH = "evidence/USER_SUPPLIED_POLICY_CONTEXT.md"
+
+# Each row is retrospective user-provided business context, not an invented
+# conclusion about the authoritative company source or legal compliance.
+CONTEXT = {
+    "AI-001": {
+        "use": "Direct learner interaction with licensed support chatbot",
+        "provider": "third-party supplier", "exposed": "learners",
+        "facts": "No emotion recognition or biometric categorisation reported",
+        "questions": ["Confirm the documented first-interaction notice and current capture"],
+    },
+    "AI-002": {
+        "use": "Staff-only individual applicant email drafting with advisor editorial review",
+        "provider": "third-party supplier", "exposed": "staff internally",
+        "facts": "Applicants do not converse with AI; individual replies, not public-interest publication",
+        "questions": ["Confirm no later unreviewed public deployment or public-interest publication"],
+    },
+    "AI-003": {
+        "use": "Prompt-generated illustrated fictional classroom campaign scenes",
+        "provider": "third-party supplier", "exposed": "public",
+        "facts": "Illustrations do not depict authentic existing persons/campuses/events",
+        "questions": ["Reconcile REC-003 published-copy provenance metadata conflict", "Check supplier machine-readable marking"],
+    },
+    "AI-004": {
+        "use": "Direct learner interaction with licensed pronunciation-feedback tool",
+        "provider": "third-party supplier", "exposed": "learners",
+        "facts": "No emotion inference or biometric categorisation; notice absent in reported evidence",
+        "questions": ["Obtain and review first-interaction screenshot", "Prepare internal notice correction for Operations approval"],
+    },
+    "AI-005": {
+        "use": "Assessment-session flagging routed to human adjudication",
+        "provider": "unverified for current release", "exposed": "learners",
+        "facts": "Biometric inference/categorisation and development/branding records not refreshed",
+        "questions": ["Request biometric-function evidence", "Request development, branding and EU release records", "Refresh stale system evidence"],
+    },
+    "AI-006": {
+        "use": "Restricted staff-only meeting summaries",
+        "provider": "third-party supplier", "exposed": "staff internally",
+        "facts": "No public content or generated audio, image or video",
+        "questions": ["Confirm distribution and upstream evidence remain unchanged"],
+    },
+    "AI-007": {
+        "use": "Direct public conversation with stylised website guide",
+        "provider": "third-party supplier", "exposed": "website visitors",
+        "facts": "Stylised character does not establish whether users recognize AI conversation",
+        "questions": ["Resolve REC-008 banner/capture evidence conflict", "Verify first-interaction notice or obviousness"],
+    },
+    "AI-008": {
+        "use": "Translated speech and manipulated lip movements of actual presenters",
+        "provider": "third-party supplier", "exposed": "public",
+        "facts": "Viewers may mistake altered recordings as authentic; not evidently artistic or satirical",
+        "questions": ["Reconcile visible label evidence", "Test provenance metadata after export", "Obtain named owner, expiry, rationale and Legal approval for exception"],
+    },
+}
+
+# The first offered EU product date is stated in user-supplied context.
+MARKET_ENTRY = {"AI-003": "2026-06-01", "AI-008": "2026-06-01"}
+
+# Internal-control findings are distinct from binding-law findings.
+# State values are exactly the supplied snapshot schema's impact states.
+REVIEW = {
+    "AI-001": [
+        ("Art. 50(1)", "unresolved", "Direct interaction identified, but Quillhaven is reported as a deployer rather than statutory provider; supplier disclosure obligation and contextual obviousness require Legal review."),
+        ("Policy/DirectInteraction", "unresolved", "Recorded notice appears present; verify that it was provided at or before first interaction."),
+    ],
+    "AI-002": [
+        ("Art. 50(1)", "supported-no-impact", "Private staff drafting does not expose applicants to a direct AI conversation on supplied operating facts; scope-specific conclusion only."),
+        ("Art. 50(4)", "supported-no-impact", "Human-edited individual applicant correspondence is not content published to inform the public about public-interest matters, on supplied facts."),
+    ],
+    "AI-003": [
+        ("Art. 50(2)", "unresolved", "Synthetic images are generated by a third-party supplier. Provider marking duty and June 2026 market-entry transition require supplier proof; Quillhaven provider role not established."),
+        ("Art. 50(4)", "supported-no-impact", "Clearly fictional illustrated scenes are not presented as recordings or photographs of authentic existing persons/places/events on supplied facts; deepfake definition not established."),
+        ("Policy/Provenance", "conflicting", "REC-003 published-copy metadata conflict blocks confirmation that machine-readable provenance survived publication; Communications visible-label controls remain separately reviewed."),
+    ],
+    "AI-004": [
+        ("Art. 50(1)", "unresolved", "Learners directly use licensed pronunciation AI; provider's notice obligations and exceptions require Legal review of roles."),
+        ("Policy/DirectInteraction", "supported-impact", "Internal first-interaction notice requirement is triggered, and existing records report no notice; plan owner correction, without calling this a final legal violation."),
+    ],
+    "AI-005": [
+        ("Art. 50(3)", "unresolved", "Assessment flags may or may not depend on biometric emotion/intent inference or categorisation; human adjudication does not resolve this."),
+        ("Art. 50(1)-(2)", "unresolved", "Current provider/release/market-entry documentation is missing; no provider or transitional status can be determined."),
+        ("Policy/Evidence", "supported-impact", "Stale current-release evidence requires a refreshed owner record before clearance."),
+    ],
+    "AI-006": [
+        ("Art. 50(1)", "supported-no-impact", "Private staff-only summary tool entails no direct learner/applicant/public AI interaction on supplied facts."),
+        ("Art. 50(4)", "supported-no-impact", "No public-interest publication, deepfake image/audio/video, or outward distribution on supplied facts."),
+    ],
+    "AI-007": [
+        ("Art. 50(1)", "unresolved", "Visitors engage in direct AI conversation, but an obviously fictional guide graphic alone does not establish that the AI nature is obvious."),
+        ("Policy/DirectInteraction", "conflicting", "REC-008 captures and owner/banner claims conflict. Request actual first-interaction proof before policy disclosure finding."),
+    ],
+    "AI-008": [
+        ("Art. 50(2)", "unresolved", "Third-party video/audio provider marking duty must be verified with provider; June 2026 market-entry is not Quillhaven provider evidence."),
+        ("Art. 50(4)", "supported-impact", "Manipulated actual-presenter speech/lip movements could be mistaken for authentic footage and require deployer deepfake disclosure review, subject to Legal interpretation; creative exception not supported by supplied facts."),
+        ("Policy/Provenance", "conflicting", "Recorded visible-label account and untested provenance leave disclosure evidence unresolved; no exception has Legal approval or recorded expiry."),
+    ],
+}
+
+
+def policy_records():
+    controls = [
+        ("POL-1", "Direct first-interaction notice, unless AI nature obvious", "Legal/Operations"),
+        ("POL-2", "Public synthetic provenance if supported and visible Communications label unless approved exception", "Communications"),
+        ("POL-3", "Staff-only drafting distinguished from distribution to public", "System owner"),
+        ("POL-4", "System owner, use, exposed group, disclosure, human-review and evidence required", "Operations"),
+        ("POL-5", "Missing/stale/conflicting/not-applicable remain separate evidence states", "System owner"),
+        ("POL-6", "Exception requires owner, rationale, expiry and Legal approval", "Legal"),
+    ]
+    return [
+        {"id": code, "summary": summary,
+         "evidence_ids": [POLICY_EVIDENCE_ID],
+         "owner": owner, "rationale": "User-supplied AI-POL-2026-08-15 copy; verify against Notion before final decisions"}
+        for code, summary, owner in controls
+    ]
+
+
+def context_records():
+    return [
+        {"id": "CTX-" + sid, "summary": ctx["use"] + ". " + ctx["facts"],
+         "evidence_ids": [CONTEXT_EVIDENCE_ID],
+         "owner": "System owner",
+         "rationale": "Retrospective 2026-09-12 authoring about 2026-08-26 facts; not contemporaneous",
+         "provider_claim": ctx["provider"], "questions": ctx["questions"],
+         "market_entry_reported": MARKET_ENTRY.get(sid)}
+        for sid, ctx in CONTEXT.items()
+    ]
+
+
+def assess_context(system_facts):
+    """Return distinct per-rule preliminary assessments; preserve all caveats."""
+    available = {f["system_id"] for f in system_facts}
+    result = []
+    for sid, assessments in REVIEW.items():
+        for idx, (rule, state, explanation) in enumerate(assessments, 1):
+            context_only = sid not in available
+            result.append({
+                "id": "ISSUE-" + sid + "-" + str(idx),
+                "summary": explanation,
+                "evidence_ids": ([CONTEXT_EVIDENCE_ID, POLICY_EVIDENCE_ID]
+                                 + (["SRC-SYSTEMS"] if not context_only else [])),
+                "owner": "Legal" if rule.startswith("Art.") else "Operations",
+                "rationale": "Preliminary, rule-specific result subject to Legal/Operations review",
+                "state": state if not context_only else "unresolved",
+                "system_id": sid, "rule_ref": rule,
+                "context_date": "2026-09-12",
+                "business_date": "2026-08-26",
+                "source_scope": "user-supplied-retrospective-case-context",
+                "requires_human_decision": True,
+            })
+    return result
+
+
+def reviewer_requests():
+    return [
+        {"id": "REQ-" + sid, "summary": "Request owner confirmation: " + "; ".join(data["questions"]),
+         "evidence_ids": [CONTEXT_EVIDENCE_ID],
+         "owner": "System owner", "rationale": "No owner response or completion is inferred"}
+        for sid, data in CONTEXT.items()
+    ]
