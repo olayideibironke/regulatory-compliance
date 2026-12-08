@@ -148,7 +148,7 @@ def reconcile(sources, repo):
         })
     seen_sids = {f["system_id"] for f in facts}
     for sid in sorted(set(evidence_by_sid) | set(calendar_by_sid)):
-        if sid and sid not in seen_sids:
+        if sid and sid.upper() not in ("ALL", "GLOBAL", "MULTIPLE") and sid not in seen_sids:
             issues.append({
                 "id": "DATA-GAP-ORPHAN-" + sid,
                 "summary": "Evidence/calendar references missing SYSTEMS ID " + sid,
