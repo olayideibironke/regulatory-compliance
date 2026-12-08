@@ -71,6 +71,29 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             source["local_reference"] = relative(source["local_reference"], repo)
     source_by_id = {s["id"]: s for s in sources}
     reconciled = reconcile(sources, repo)
+    # Publish only permitted, redacted excerpts. Raw source bytes stay private
+    # under captures/ and are excluded from the public Git repository.
+    public_extracts = {
+        "SRC-SYSTEMS": reconciled["system_facts"],
+        "SRC-EVIDENCE": reconciled["incident_evidence"],
+        "SRC-CALENDAR": reconciled["calendar_records"],
+    }
+    for source in sources:
+        rows = public_extracts.get(source["id"])
+        if rows is None or source["retrieval_status"] != "retrieved":
+            continue
+        extract = root / "evidence-public" / (source["id"] + ".json")
+        write(extract, {
+            "classification": "REDACTED EXTRACT — NONAUTHORITATIVE WITHOUT LINKED RAW SOURCE",
+            "source_id": source["id"],
+            "source_url": source["locator"],
+            "source_sha256": source["content_hash"],
+            "retrieved_at": source["retrieved_at"],
+            "rows": rows,
+            "omissions": "Original source bytes and private owner/contact/incident narratives remain in ignored captures/"
+        })
+        source["public_extract_path"] = relative(extract, repo)
+        source["public_extract_sha256"] = filehash(extract)
     retrieved = {s["id"] for s in sources if s["retrieval_status"] == "retrieved"}
     blockers = [
         rec("GAP-" + s["id"], "Verify source availability, fields and versions: " + s["id"],
