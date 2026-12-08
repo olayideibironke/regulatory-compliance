@@ -12,33 +12,30 @@ def base(run,stage,seq,state,consumed,produced,unresolved=None,decisions=None,pr
  return d
 def write_json(p,x): p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps(x,indent=2),encoding='utf-8'); return 'sha256:'+hashlib.sha256(p.read_bytes()).hexdigest()
 def run(args):
- run_id=args.run_id or 'run-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
- rr=ROOT/'runs'/run_id; ss=rr/'snapshots'; src=rr/'sources'; rr.mkdir(parents=True,exist_ok=True)
- attempts=[source('SRC-POLICY','Notion response did not expose verified policy content','internal-policy','internal-control',args.policy_url,'unverified',version={'policy_version':'AI-POL-2026-08-15','context_revision':'RC-CONTEXT-2026-09-12-R1','observation_date':'2026-08-26','authoring_clarification_date':'2026-09-12'}),source('SRC-SYSTEMS','AI System Register retrieval requires runtime connector','operational-record','operational-evidence',args.systems_url,'unverified'),source('SRC-EVIDENCE','Incident Evidence Register retrieval requires runtime connector','operational-record','operational-evidence',args.evidence_url,'unverified'),source('SRC-CALENDAR','Compliance Calendar retrieval requires runtime connector','operational-record','operational-evidence',args.calendar_url,'unverified'),source('SRC-EURLex','EUR-Lex binding source retrieval requires runtime network','binding-regulation','binding',args.eurlex_url,'unverified'),source('SRC-GUIDANCE','Commission guidance retrieval requires runtime network','official-guidance','advisory',args.guidance_url,'unverified')]
- for s in attempts: write_json(src/(s['id']+'.json'),s)
- unresolved=[rec('U-SCOPE','Live business source content and policy body are not verified',('SRC-POLICY','SRC-SYSTEMS','SRC-EVIDENCE','SRC-CALENDAR'))]
- snaps=[]; pre=None
- state={'as_of':'2026-08-26T00:00:00Z','review_type':'Article 50 change-impact review','systems_in_scope':['AI-001','AI-002','AI-003','AI-004','AI-005','AI-006','AI-007','AI-008'],'audiences':['Legal','Operations'],'approval_gates':['Legal interpretation','Operations activation']}
- decision=rec('D-SCOPE','Use fixed observation date and preserve later clarification separately',(), 'Compliance', 'The assigned date is fixed'); decision['tradeoffs']=['Later clarification remains separately identified']; snaps.append(base(run_id,'scope',1,state,[],['SCOPE'],[],[decision]))
- states=[{'sources':attempts},{'binding_rules':[],'timing_rules':[],'guidance_context':[],'authority_blockers':[rec('U-AUTH','Required live legal and guidance captures are unverified',('SRC-EURLex','SRC-GUIDANCE'))]},{'system_facts':[],'policy_controls':[],'incident_evidence':[],'conflicts':[],'evidence_gaps':unresolved},{'impacts':[],'unaffected_items':[],'conflicts':[],'unresolved_items':[rec('U-IMPACT','Impact findings are blocked pending source capture',('SRC-POLICY','SRC-SYSTEMS','SRC-EVIDENCE'))]},{'proposed_actions':[],'approval_requirements':[{'id':'APR-LEGAL','summary':'Legal interpretation required','evidence_ids':[],'owner':'Legal','rationale':None,'status':'pending'}],'escalations':[rec('ESC-001','Escalate missing live source retrieval',())]},{'artifacts':[],'validation_checks':[],'publication_status':'blocked'}]
- names=['source-capture','authority-and-timing','evidence-reconciliation','impact-analysis','actions-and-approvals','publication-validation']
- for idx,(n,st) in enumerate(zip(names,states),2):
-  consumed=[snaps[-1]['snapshot_id']]; status='blocked' if idx in (3,4,5,6,7) else 'partial'; produced=[rid('REC',run_id,str(idx))]; unresolved2=unresolved if idx<7 else unresolved+[rec('U-PUB','Publication blocked pending source retrieval and review',())]
-  if n=='source-capture': st_status='partial'
-  else: st_status=status
-  s=base(run_id,n,idx,st,consumed,produced,unresolved2,[],{'snapshot_id':snaps[-1]['snapshot_id'],'path':str((ss/(f'{idx-1:03d}-{snaps[-1]["stage"]}.json')).relative_to(ROOT)),'sha256':'sha256:'+'0'*64},st_status); snaps.append(s)
- for i,s in enumerate(snaps,1):
-  path=ss/f'{i:03d}-{s["stage"]}.json'
-  h=write_json(path,s)
-  if i<len(snaps):
-   snaps[i]['predecessor']['sha256']=h
-   write_json(path,s)
- out=ROOT/'deliverables'; out.mkdir(exist_ok=True)
- with (out/'impact-register.csv').open('w',newline='',encoding='utf-8') as f:
-  w=csv.writer(f); w.writerow(['impact_id','system_id','rule_ref','state','evidence_ids','reason','owner','proposed_action','proposed_due_date','approval_status']); w.writerow(['IMP-BLOCKED','ALL','ARTICLE-50','unresolved','','Source capture unavailable','Legal/Operations','Obtain authorized source captures','','pending'])
- (out/'compliance-brief.md').write_text(f'# Compliance Review Draft\n\n- Run ID: `{run_id}`\n- As-of date: `2026-08-26`\n- Policy observation date: `2026-08-26`\n- Later clarification date: `2026-09-12`\n- Status: blocked draft\n- Source quality: required live sources unverified\n\nNo legal determination or approval is asserted. Policy-dependent impacts remain unresolved.\n',encoding='utf-8')
- (out/'action-calendar.ics').write_text('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Challenge B//Regulatory Compliance//EN\r\nEND:VCALENDAR\r\n',encoding='utf-8')
- print(run_id)
+ """Execute the evidence-limited revision rather than the placeholder pipeline."""
+ from .revision import run_review
+ # The assigned interview URLs are authoritative. Reject silent URL substitutions.
+ defaults = {
+  "policy_url": POLICY,
+  "systems_url": "systems",
+  "evidence_url": "evidence",
+  "calendar_url": "calendar",
+  "eurlex_url": "https://eur-lex.europa.eu/eli/reg/2024/1689",
+  "guidance_url": "https://digital-strategy.ec.europa.eu/"
+ }
+ for field, default in defaults.items():
+  if getattr(args, field, default) != default:
+   raise ValueError("Custom source overrides are unsupported in this revision; use disclosed sources only")
+ if args.output_root:
+  raise ValueError("--output-root is not supported; this run writes beneath the repository")
+ report = run_review(ROOT, run_id=args.run_id, as_of=args.as_of)
+ print(json.dumps({"run_id":report["run_id"],"status":report["status"],
+                   "run_root":report["run_root"],
+                   "sources":[{"id":x["id"],"retrieval_status":x["retrieval_status"],
+                               "content_hash":x["content_hash"]} for x in report["sources"]]},
+                  indent=2))
+ return 0
+
 def _display_path(path):
  return str(path).replace('\\','/')
 
