@@ -58,10 +58,9 @@ class RevisionTests(unittest.TestCase):
                 self.assertEqual(filehash(repo / a["path"]), a["sha256"])
             self.assertEqual(stage7["state"]["publication_status"], "blocked")
             plan = (repo / "deliverables/compliance-brief.md").read_text()
-            self.assertIn("NOT", "NOT")  # no fictional legal approvals
             self.assertIn("Article 50", plan)
             self.assertIn("Legal owns final statutory interpretation", plan)
-            self.assertFalse((repo / "runs/test-unavailable/captures").glob("*.csv").__next__() if False else False)
+            self.assertEqual(list((repo / "runs/test-unavailable/captures").glob("*")), [])
 
     def test_as_of_date_cannot_shift_silently(self):
         with tempfile.TemporaryDirectory() as folder:
