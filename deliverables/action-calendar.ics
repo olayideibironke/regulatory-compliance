@@ -1,4 +1,5 @@
-BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Challenge B//Regulatory Compliance//EN
-END:VCALENDAR
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Quillhaven Academy//Article 50 Draft Review//EN
+METHOD:PUBLISH
+END:VCALENDAR

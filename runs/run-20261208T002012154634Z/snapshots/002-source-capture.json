@@ -1,0 +1,179 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002012154634Z-002",
+  "run_id": "run-20261208T002012154634Z",
+  "stage": "source-capture",
+  "sequence": 2,
+  "created_at": "2026-12-08T00:20:15.106356Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002012154634Z-001",
+    "path": "runs/run-20261208T002012154634Z/snapshots/001-scope.json",
+    "sha256": "sha256:465be211e7ea3ac796aa37488f02eec8d030ec0cfabd79129c5ad9b87cffb277"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002012154634Z-001"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002012154634Z-002-state"
+  ],
+  "state": {
+    "sources": [
+      {
+        "id": "SRC-POLICY",
+        "summary": "Notion HTML captured but recognizable policy body/version not visible",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "internal-policy",
+        "authority": "internal-control",
+        "locator": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856",
+        "retrieved_at": "2026-12-08T00:20:12.493684Z",
+        "retrieval_status": "unverified",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": {
+          "etag": "W/\"21adf76e7aec9028fa61f6bb81781afe\"",
+          "last_modified": "Mon, 07 Dec 2026 22:04:52 GMT",
+          "http_status": 200,
+          "final_url": "https://private-pecorino-70e.notion.site/Project-2-Regulatory-Compliance-Current-Internal-Policies-3ba0b700541e81f09998d48f3b1c2856"
+        },
+        "content_hash": "sha256:37a73ec1ecdb944f13454933a9c9d4ff09195665ffacef9fcb5fcb460e60bfc9",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-POLICY-37a73ec1ecdb944f.html"
+      },
+      {
+        "id": "SRC-SYSTEMS",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/10ky745H_1h9XbGCXPJsiRp5yfdeU08TZtmrsCMinGgU/export?format=csv",
+        "retrieved_at": "2026-12-08T00:20:12.923426Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-0k-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/j14ujeke5ofv8bev6ufsak2sns/1796689210000/116538737177717635516/*/10ky745H_1h9XbGCXPJsiRp5yfdeU08TZtmrsCMinGgU"
+        },
+        "content_hash": "sha256:5ccd555dac9dc3af5a77d3206105fb093565865f7283abe43f5339dd46ed8a80",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-SYSTEMS-5ccd555dac9dc3af.csv",
+        "public_extract_path": "runs/run-20261208T002012154634Z/evidence-public/SRC-SYSTEMS.json",
+        "public_extract_sha256": "sha256:753266d20ce3abb6be90a91f6987c5781e4f6dd03299caeff93e0916c4987b1f"
+      },
+      {
+        "id": "SRC-EVIDENCE",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/19BYZ68OSbsa1i9OfF6MzthrdC6q6mt6IWk6ucI8u7Rk/export?format=csv",
+        "retrieved_at": "2026-12-08T00:20:13.256506Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-10-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/qvv9ie2jfkmmujgpfujqpqo4d0/1796689210000/116538737177717635516/*/19BYZ68OSbsa1i9OfF6MzthrdC6q6mt6IWk6ucI8u7Rk"
+        },
+        "content_hash": "sha256:3dacdd595cbbdb17749bc879b01f197d2c5691ab5e2385aacef797ebdea7295b",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-EVIDENCE-3dacdd595cbbdb17.csv",
+        "public_extract_path": "runs/run-20261208T002012154634Z/evidence-public/SRC-EVIDENCE.json",
+        "public_extract_sha256": "sha256:9c9f134630fe53dc65c88ad6ae6b58547243a32aa1d2d92c36b20b992c06f5c9"
+      },
+      {
+        "id": "SRC-CALENDAR",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "operational-record",
+        "authority": "operational-evidence",
+        "locator": "https://docs.google.com/spreadsheets/d/1xtXl_P7Yb9LaECZjjgtlyI-idoAJTAhH-1gQ4vQaCGA/export?format=csv",
+        "retrieved_at": "2026-12-08T00:20:13.516430Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/csv; charset=utf-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://doc-0o-48-sheets.googleusercontent.com/export/2plit517she982ovllbgk7mlc8/2ciu5lgu49tffab5arg610eri0/1796689210000/116538737177717635516/*/1xtXl_P7Yb9LaECZjjgtlyI-idoAJTAhH-1gQ4vQaCGA"
+        },
+        "content_hash": "sha256:cb3e2ba90e96733e5713102f0653dd02d0282be92058e60febe5af899926d8ab",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-CALENDAR-cb3e2ba90e96733e.csv",
+        "public_extract_path": "runs/run-20261208T002012154634Z/evidence-public/SRC-CALENDAR.json",
+        "public_extract_sha256": "sha256:5bcb5df8819b2ba9df93914f6c9f28d220abc8e65449a383dc768367b1300162"
+      },
+      {
+        "id": "SRC-EURLEX",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "binding-regulation",
+        "authority": "binding",
+        "locator": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+        "retrieved_at": "2026-12-08T00:20:14.668422Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/html; charset=UTF-8",
+        "version_metadata": {
+          "etag": null,
+          "last_modified": null,
+          "http_status": 200,
+          "final_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
+        },
+        "content_hash": "sha256:71f4bafaec77a0694b9950bd12432fd5ca271e5e15ae3f9fc27a2022fd0b5751",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-EURLEX-71f4bafaec77a069.html"
+      },
+      {
+        "id": "SRC-GUIDANCE",
+        "summary": "Captured response bytes (claims require field-level verification)",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null,
+        "source_role": "official-guidance",
+        "authority": "advisory",
+        "locator": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+        "retrieved_at": "2026-12-08T00:20:15.102250Z",
+        "retrieval_status": "retrieved",
+        "content_type": "text/html; charset=utf-8",
+        "version_metadata": {
+          "etag": "W/\"1796688024-gzip\"",
+          "last_modified": "Tue, 08 Dec 2026 00:00:24 GMT",
+          "http_status": 200,
+          "final_url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+        },
+        "content_hash": "sha256:79e5f54a9cfd2d9ed7df23d2c7aaf8fafa03349a740e94db9d029ffb2e5f20b2",
+        "local_reference": "runs/run-20261208T002012154634Z/captures/SRC-GUIDANCE-79e5f54a9cfd2d9e.html"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "DATA-GAP-ORPHAN-ALL",
+      "summary": "Evidence/calendar references missing SYSTEMS ID ALL",
+      "evidence_ids": [
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": "System owner",
+      "rationale": "Owner must resolve linkage"
+    }
+  ],
+  "decisions": []
+}

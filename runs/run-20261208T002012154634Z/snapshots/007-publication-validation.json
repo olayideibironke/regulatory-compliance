@@ -1,0 +1,75 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002012154634Z-007",
+  "run_id": "run-20261208T002012154634Z",
+  "stage": "publication-validation",
+  "sequence": 7,
+  "created_at": "2026-12-08T00:20:15.108110Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002012154634Z-006",
+    "path": "runs/run-20261208T002012154634Z/snapshots/006-actions-and-approvals.json",
+    "sha256": "sha256:55d03b28f54ac4f6c6eeaf804d04679822a16039d3835e6a8816d4f651953b60"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002012154634Z-006"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002012154634Z-007-state"
+  ],
+  "state": {
+    "artifacts": [
+      {
+        "id": "impact-register",
+        "path": "deliverables/impact-register.csv",
+        "sha256": "sha256:ce51fe3a8872dcdaf6c9ceeb392c611399e5aa8534ad4572dd9d566f34353de4",
+        "validation_status": "valid"
+      },
+      {
+        "id": "compliance-brief",
+        "path": "deliverables/compliance-brief.md",
+        "sha256": "sha256:7c93ff82123fce42b9878c2668d423f2a0f097413980b45aae32815181d3c63d",
+        "validation_status": "valid"
+      },
+      {
+        "id": "action-calendar",
+        "path": "deliverables/action-calendar.ics",
+        "sha256": "sha256:201d0c9b26632df9e6e6aa0b8ef9002731485d929ea8330b4b3341ca68322b06",
+        "validation_status": "valid"
+      }
+    ],
+    "validation_checks": [
+      {
+        "id": "CHECK-ARTIFACTS",
+        "summary": "Three draft artifacts written and hashed",
+        "evidence_ids": [],
+        "owner": null,
+        "rationale": null
+      }
+    ],
+    "publication_status": "blocked"
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "DATA-GAP-ORPHAN-ALL",
+      "summary": "Evidence/calendar references missing SYSTEMS ID ALL",
+      "evidence_ids": [
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": "System owner",
+      "rationale": "Owner must resolve linkage"
+    }
+  ],
+  "decisions": []
+}

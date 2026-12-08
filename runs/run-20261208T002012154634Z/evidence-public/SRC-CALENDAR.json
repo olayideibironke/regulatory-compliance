@@ -1,0 +1,146 @@
+{
+  "classification": "REDACTED EXTRACT — NONAUTHORITATIVE WITHOUT LINKED RAW SOURCE",
+  "source_id": "SRC-CALENDAR",
+  "source_url": "https://docs.google.com/spreadsheets/d/1xtXl_P7Yb9LaECZjjgtlyI-idoAJTAhH-1gQ4vQaCGA/export?format=csv",
+  "source_sha256": "sha256:cb3e2ba90e96733e5713102f0653dd02d0282be92058e60febe5af899926d8ab",
+  "retrieved_at": "2026-12-08T00:20:13.516430Z",
+  "rows": [
+    {
+      "id": "CAL-2",
+      "summary": "Existing calendar record for AI-004",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 2",
+      "row_sha256": "sha256:d6240d23abfb88ed09b5c5cd002e66b68a31f1f20b4150e3184253f3df250f98",
+      "system_id": "AI-004",
+      "action_id": "ACT-001",
+      "due_date": "2026-09-04",
+      "status": "planned",
+      "approval_required": "operations",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-3",
+      "summary": "Existing calendar record for AI-007",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 3",
+      "row_sha256": "sha256:35062792e4ef55ecbb190204c3c3ff6aeaa40e8e8df4d03abb0b6c89ca848a90",
+      "system_id": "AI-007",
+      "action_id": "ACT-002",
+      "due_date": "2026-09-03",
+      "status": "open",
+      "approval_required": "operations",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-4",
+      "summary": "Existing calendar record for AI-002",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 4",
+      "row_sha256": "sha256:081d9dd9eac7d03cc1be9e86d1a092295d85aa3105e07d7ce9acdbdf1dd570d0",
+      "system_id": "AI-002",
+      "action_id": "ACT-003",
+      "due_date": "2026-09-08",
+      "status": "open",
+      "approval_required": "legal",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-5",
+      "summary": "Existing calendar record for AI-003",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 5",
+      "row_sha256": "sha256:df2ef3443bf2b6561849f623728acc4a5e9d7f9d9c595069c911063f29fc4d7a",
+      "system_id": "AI-003",
+      "action_id": "ACT-004",
+      "due_date": "2026-09-10",
+      "status": "open",
+      "approval_required": "operations",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-6",
+      "summary": "Existing calendar record for AI-005",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 6",
+      "row_sha256": "sha256:eb7fce2636b24d7aeef1ad7b38f1525ba6fad9f921c4ba2fb5d163655ce45c44",
+      "system_id": "AI-005",
+      "action_id": "ACT-005",
+      "due_date": "2026-09-12",
+      "status": "open",
+      "approval_required": "legal",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-7",
+      "summary": "Existing calendar record for AI-008",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 7",
+      "row_sha256": "sha256:853dbc9fc0fc834556c71c4c74585f00a311334a8fd43b56251ca8bbe42dad53",
+      "system_id": "AI-008",
+      "action_id": "ACT-006",
+      "due_date": "2026-09-09",
+      "status": "open",
+      "approval_required": "operations",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-8",
+      "summary": "Existing calendar record for AI-008",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 8",
+      "row_sha256": "sha256:2373164751f786beca404289cd50b5e735c68ae0185cd5e829f61712a2d36e07",
+      "system_id": "AI-008",
+      "action_id": "ACT-007",
+      "due_date": "2026-09-15",
+      "status": "blocked",
+      "approval_required": "legal",
+      "source_version": "calendar-2026-08-26"
+    },
+    {
+      "id": "CAL-9",
+      "summary": "Existing calendar record for ALL",
+      "evidence_ids": [
+        "SRC-CALENDAR"
+      ],
+      "owner": "Operations",
+      "rationale": "Existing item; not newly scheduled",
+      "row_locator": "row 9",
+      "row_sha256": "sha256:af5e8dc39255b068e0fbdaba9d4a78eaec78c7ece55671c0ca3379ad6049955b",
+      "system_id": "ALL",
+      "action_id": "ACT-008",
+      "due_date": "2026-10-02",
+      "status": "scheduled",
+      "approval_required": "operations",
+      "source_version": "calendar-2026-08-26"
+    }
+  ],
+  "omissions": "Original source bytes and private owner/contact/incident narratives remain in ignored captures/"
+}

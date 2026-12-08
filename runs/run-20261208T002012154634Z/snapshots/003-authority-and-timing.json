@@ -1,0 +1,155 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002012154634Z-003",
+  "run_id": "run-20261208T002012154634Z",
+  "stage": "authority-and-timing",
+  "sequence": 3,
+  "created_at": "2026-12-08T00:20:15.106670Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002012154634Z-002",
+    "path": "runs/run-20261208T002012154634Z/snapshots/002-source-capture.json",
+    "sha256": "sha256:a79eac6c1b8d2532d19cd1ab3a88055509249522915b50787661a02879e89b6d"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002012154634Z-002"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002012154634Z-003-state"
+  ],
+  "state": {
+    "binding_rules": [
+      {
+        "id": "RULE-1",
+        "summary": "Direct interaction with natural persons: provider transparency duty; exceptions require Legal interpretation",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Interpret only after verifying the authoritative captured Article 50 text",
+        "rule_ref": "Art. 50(1)",
+        "verification": "retrieved-source-needs-paragraph-check"
+      },
+      {
+        "id": "RULE-2",
+        "summary": "Provider marking/detection for synthetic audio, image, video or text; verify transitional applicability",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Interpret only after verifying the authoritative captured Article 50 text",
+        "rule_ref": "Art. 50(2)",
+        "verification": "retrieved-source-needs-paragraph-check"
+      },
+      {
+        "id": "RULE-3",
+        "summary": "Deployer disclosure for emotion recognition or biometric categorisation, subject to detailed legal conditions",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Interpret only after verifying the authoritative captured Article 50 text",
+        "rule_ref": "Art. 50(3)",
+        "verification": "retrieved-source-needs-paragraph-check"
+      },
+      {
+        "id": "RULE-4",
+        "summary": "Deployer labelling of deepfakes and AI-generated public-interest text; assess statutory exceptions",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Interpret only after verifying the authoritative captured Article 50 text",
+        "rule_ref": "Art. 50(4)",
+        "verification": "retrieved-source-needs-paragraph-check"
+      },
+      {
+        "id": "RULE-5",
+        "summary": "Present notices clearly and distinguishably at first interaction/exposure; verify applicable scope",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Interpret only after verifying the authoritative captured Article 50 text",
+        "rule_ref": "Art. 50(5)",
+        "verification": "retrieved-source-needs-paragraph-check"
+      }
+    ],
+    "timing_rules": [
+      {
+        "id": "TIME-2026-08-02",
+        "summary": "Article 50 transparency provisions: check 2 August 2026 applicability",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Check the legal version effective on the business date"
+      },
+      {
+        "id": "TIME-2026-12-02",
+        "summary": "Pre-2-August-2026 Article 50(2) systems: assess 2 December 2026 transitional deadline",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": "Date is conditional on placement on market and provision"
+      }
+    ],
+    "guidance_context": [
+      {
+        "id": "GUIDANCE-01",
+        "summary": "Commission guidance is advisory and date-sensitive",
+        "evidence_ids": [
+          "SRC-GUIDANCE"
+        ],
+        "owner": "Legal",
+        "rationale": null
+      }
+    ],
+    "authority_blockers": [
+      {
+        "id": "GAP-SRC-POLICY",
+        "summary": "Verify source availability, fields and versions: SRC-POLICY",
+        "evidence_ids": [
+          "SRC-POLICY"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      },
+      {
+        "id": "DATA-GAP-ORPHAN-ALL",
+        "summary": "Evidence/calendar references missing SYSTEMS ID ALL",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE",
+          "SRC-CALENDAR"
+        ],
+        "owner": "System owner",
+        "rationale": "Owner must resolve linkage"
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "DATA-GAP-ORPHAN-ALL",
+      "summary": "Evidence/calendar references missing SYSTEMS ID ALL",
+      "evidence_ids": [
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": "System owner",
+      "rationale": "Owner must resolve linkage"
+    }
+  ],
+  "decisions": []
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002012154634Z-001",
+  "run_id": "run-20261208T002012154634Z",
+  "stage": "scope",
+  "sequence": 1,
+  "created_at": "2026-12-08T00:20:15.106102Z",
+  "status": "blocked",
+  "predecessor": null,
+  "consumed_record_ids": [],
+  "produced_record_ids": [
+    "run-20261208T002012154634Z-001-state"
+  ],
+  "state": {
+    "as_of": "2026-08-26T12:00:00+08:00",
+    "review_type": "Article 50 change-impact review",
+    "systems_in_scope": [
+      "AI-001",
+      "AI-002",
+      "AI-003",
+      "AI-004",
+      "AI-005",
+      "AI-006",
+      "AI-007",
+      "AI-008"
+    ],
+    "audiences": [
+      "Legal",
+      "Operations"
+    ],
+    "approval_gates": [
+      "Legal interpretation",
+      "Operations activation"
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    },
+    {
+      "id": "DATA-GAP-ORPHAN-ALL",
+      "summary": "Evidence/calendar references missing SYSTEMS ID ALL",
+      "evidence_ids": [
+        "SRC-SYSTEMS",
+        "SRC-EVIDENCE",
+        "SRC-CALENDAR"
+      ],
+      "owner": "System owner",
+      "rationale": "Owner must resolve linkage"
+    }
+  ],
+  "decisions": []
+}
