@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import urlsplit, urlunsplit
 
 DISCLOSED = [
     {"id": "SRC-POLICY", "role": "internal-policy", "authority": "internal-control",
@@ -56,7 +57,7 @@ def record(source, root, opener=urlopen):
                 "etag": response.headers.get("ETag"),
                 "last_modified": response.headers.get("Last-Modified"),
                 "http_status": response.getcode(),
-                "final_url": final_url,
+                "final_url": urlunsplit((*urlsplit(final_url)[:3], "", "")),
             }
         result["retrieved_at"] = timestamp()
         result["content_type"] = media
