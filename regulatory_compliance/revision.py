@@ -7,7 +7,7 @@ write, message or remediation is made on behalf of Legal or Operations.
 import csv
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date, timedelta
 from pathlib import Path
 
 from .source_capture import DISCLOSED, capture_all, timestamp
@@ -146,6 +146,17 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
             "Action is a draft request; no action, notification or remediation has been carried out")
         for sid in SYSTEM_IDS
     ]
+    # Preserve existing CALENDAR actions separately from proposed new work.
+    for existing in reconciled["calendar_records"]:
+        actions.append(rec(
+            "FOLLOWUP-" + existing["action_id"],
+            "Review existing CALENDAR " + existing["action_id"]
+            + " for " + existing["system_id"]
+            + "; recorded due " + existing["due_date"]
+            + "; status " + existing["status"]
+            + "; required approval " + existing["approval_required"],
+            ["SRC-CALENDAR"], "Operations",
+            "Existing action preserved; no new booking, reminder or closure"))
     actions += [
         rec("ACT-LAW", "Legal: confirm current Article 50 paragraph interpretation and effective dates",
             ["SRC-EURLEX"], "Legal"),
@@ -250,12 +261,45 @@ def run_review(repo, run_id=None, source_opener=None, as_of="2026-08-26"):
         ""
     ])
     (out / "compliance-brief.md").write_text("\n".join(lines), encoding="utf-8")
-    calendar = (
-        "BEGIN:VCALENDAR\r\nVERSION:2.0\r\n"
-        "PRODID:-//Quillhaven Academy//Article 50 Draft Review//EN\r\n"
-        "METHOD:PUBLISH\r\nEND:VCALENDAR\r\n"
-    )
-    (out / "action-calendar.ics").write_bytes(calendar.encode("utf-8"))
+    # Existing CALENDAR due dates are supported by source evidence, but the
+    # source supplies dates (not meeting times): use all-day tentative drafts.
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    events = ["BEGIN:VCALENDAR", "VERSION:2.0",
+              "PRODID:-//Quillhaven Academy//Article 50 Draft Review//EN",
+              "METHOD:PUBLISH"]
+    seen_action_ids = set()
+    for item in reconciled["calendar_records"]:
+        action_id = item["action_id"]
+        if not action_id or action_id in seen_action_ids:
+            continue
+        seen_action_ids.add(action_id)
+        try:
+            day = date.fromisoformat(item["due_date"])
+        except (ValueError, TypeError):
+            continue
+        next_day = day + timedelta(days=1)
+        uid = ("quillhaven-article50-" +
+               "".join(c.lower() if c.isalnum() or c in "-_" else "-"
+                       for c in action_id) + "@draft.quillhaven.example")
+        system = item["system_id"] if item["system_id"] != "ALL" else "all systems"
+        summary = "DRAFT Article 50 action review - " + system
+        description = (
+            "Source CALENDAR " + action_id + ". Recorded status " + item["status"]
+            + ". Approval required " + item["approval_required"]
+            + ". Draft only. No action activated, reminder or invitation sent."
+        )
+        description = description.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,")
+        events.extend([
+            "BEGIN:VEVENT", "UID:" + uid, "DTSTAMP:" + stamp,
+            "DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"),
+            "DTEND;VALUE=DATE:" + next_day.strftime("%Y%m%d"),
+            "STATUS:TENTATIVE", "TRANSP:TRANSPARENT",
+            "SUMMARY:" + summary, "DESCRIPTION:" + description,
+            "END:VEVENT"
+        ])
+    events.append("END:VCALENDAR")
+    (out / "action-calendar.ics").write_bytes(
+        ("\r\n".join(events) + "\r\n").encode("utf-8"))
     files = [out / "impact-register.csv", out / "compliance-brief.md", out / "action-calendar.ics"]
     states = [
         {"as_of": "2026-08-26T12:00:00+08:00", "review_type": "Article 50 change-impact review",
