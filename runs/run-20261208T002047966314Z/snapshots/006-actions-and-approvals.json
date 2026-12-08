@@ -1,0 +1,176 @@
+{
+  "schema_version": "regulatory-compliance-stage-snapshot/2",
+  "snapshot_id": "run-20261208T002047966314Z-006",
+  "run_id": "run-20261208T002047966314Z",
+  "stage": "actions-and-approvals",
+  "sequence": 6,
+  "created_at": "2026-12-08T00:20:50.978395Z",
+  "status": "blocked",
+  "predecessor": {
+    "snapshot_id": "run-20261208T002047966314Z-005",
+    "path": "runs/run-20261208T002047966314Z/snapshots/005-impact-analysis.json",
+    "sha256": "sha256:4b0d9b970727b591469522238adece7cd95f66542c7549bb7139f1b8cf9396fa"
+  },
+  "consumed_record_ids": [
+    "run-20261208T002047966314Z-005"
+  ],
+  "produced_record_ids": [
+    "run-20261208T002047966314Z-006-state"
+  ],
+  "state": {
+    "proposed_actions": [
+      {
+        "id": "ACT-AI-001",
+        "summary": "Request source-grounded owner review for AI-001: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-002",
+        "summary": "Review existing calendar entries and request verification of AI-002: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-003",
+        "summary": "Review existing calendar entries and request verification of AI-003: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-004",
+        "summary": "Review existing calendar entries and request verification of AI-004: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-005",
+        "summary": "Review existing calendar entries and request verification of AI-005: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-006",
+        "summary": "Request source-grounded owner review for AI-006: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-007",
+        "summary": "Review existing calendar entries and request verification of AI-007: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-AI-008",
+        "summary": "Review existing calendar entries and request verification of AI-008: AI use, provider/deployer role, exposed users, notices, human review and incidents",
+        "evidence_ids": [
+          "SRC-SYSTEMS",
+          "SRC-EVIDENCE"
+        ],
+        "owner": "System owner",
+        "rationale": "Action is a draft request; no action, notification or remediation has been carried out"
+      },
+      {
+        "id": "ACT-LAW",
+        "summary": "Legal: confirm current Article 50 paragraph interpretation and effective dates",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": null
+      },
+      {
+        "id": "ACT-POLICY",
+        "summary": "Operations: verify policy version and reconcile its provisions with the system inventory",
+        "evidence_ids": [
+          "SRC-POLICY"
+        ],
+        "owner": "Operations",
+        "rationale": null
+      },
+      {
+        "id": "ACT-CAL",
+        "summary": "Operations: compare proposed work with existing calendar entries before scheduling",
+        "evidence_ids": [
+          "SRC-CALENDAR"
+        ],
+        "owner": "Operations",
+        "rationale": null
+      }
+    ],
+    "approval_requirements": [
+      {
+        "id": "APP-LEGAL",
+        "summary": "Legal interpretation of Article 50 and exceptions",
+        "evidence_ids": [
+          "SRC-EURLEX"
+        ],
+        "owner": "Legal",
+        "rationale": null,
+        "status": "pending"
+      },
+      {
+        "id": "APP-OPS",
+        "summary": "Operational dates, execution and incident closure",
+        "evidence_ids": [
+          "SRC-CALENDAR"
+        ],
+        "owner": "Operations",
+        "rationale": null,
+        "status": "pending"
+      }
+    ],
+    "escalations": [
+      {
+        "id": "GAP-SRC-POLICY",
+        "summary": "Verify source availability, fields and versions: SRC-POLICY",
+        "evidence_ids": [
+          "SRC-POLICY"
+        ],
+        "owner": "Source owner",
+        "rationale": null
+      }
+    ]
+  },
+  "unresolved": [
+    {
+      "id": "GAP-SRC-POLICY",
+      "summary": "Verify source availability, fields and versions: SRC-POLICY",
+      "evidence_ids": [
+        "SRC-POLICY"
+      ],
+      "owner": "Source owner",
+      "rationale": null
+    }
+  ],
+  "decisions": []
+}

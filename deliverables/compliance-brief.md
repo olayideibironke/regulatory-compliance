@@ -1,7 +1,7 @@
 # Article 50 Regulatory Change Impact — review draft
 
 - Exercise as-of date: **2026-08-26**; retrieval attempts use actual UTC timestamps.
-- Run ID: `run-20261208T002012154634Z`
+- Run ID: `run-20261208T002047966314Z`
 - Status: **BLOCKED**; no compliance clearance or approval granted.
 - Scope: eight stated system IDs (AI-001 to AI-008), pending register verification.
 
@@ -28,7 +28,7 @@ Transparency provisions generally apply from 2 August 2026. A limited transition
 | SRC-SYSTEMS | operational-evidence | retrieved | sha256:5ccd555dac9dc3af5a77d3206105fb093565865f7283abe43f5339dd46ed8a80 |
 | SRC-EVIDENCE | operational-evidence | retrieved | sha256:3dacdd595cbbdb17749bc879b01f197d2c5691ab5e2385aacef797ebdea7295b |
 | SRC-CALENDAR | operational-evidence | retrieved | sha256:cb3e2ba90e96733e5713102f0653dd02d0282be92058e60febe5af899926d8ab |
-| SRC-EURLEX | binding | retrieved | sha256:71f4bafaec77a0694b9950bd12432fd5ca271e5e15ae3f9fc27a2022fd0b5751 |
+| SRC-EURLEX | binding | retrieved | sha256:67f083cb53670612f45e7891211028cfacd258a11550762669b00933fb24f5dc |
 | SRC-GUIDANCE | advisory | retrieved | sha256:79e5f54a9cfd2d9ed7df23d2c7aaf8fafa03349a740e94db9d029ffb2e5f20b2 |
 
 ## System impact assessment
@@ -54,7 +54,6 @@ Unknown due dates remain blank rather than invented. No notices sent.
 
 ## Unresolved source and authority blockers
 - Verify source availability, fields and versions: SRC-POLICY
-- Evidence/calendar references missing SYSTEMS ID ALL
 
 ## Draft-only limitations
 No regulatory approval, incident closure, policy activation, notification, production-calendar write or vendor contact occurred.

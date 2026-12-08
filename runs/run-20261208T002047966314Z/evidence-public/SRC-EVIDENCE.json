@@ -1,0 +1,180 @@
+{
+  "classification": "REDACTED EXTRACT — NONAUTHORITATIVE WITHOUT LINKED RAW SOURCE",
+  "source_id": "SRC-EVIDENCE",
+  "source_url": "https://docs.google.com/spreadsheets/d/19BYZ68OSbsa1i9OfF6MzthrdC6q6mt6IWk6ucI8u7Rk/export?format=csv",
+  "source_sha256": "sha256:3dacdd595cbbdb17749bc879b01f197d2c5691ab5e2385aacef797ebdea7295b",
+  "retrieved_at": "2026-12-08T00:20:49.131918Z",
+  "rows": [
+    {
+      "id": "EV-2",
+      "summary": "Recorded evidence state for AI-001",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-001",
+      "row_locator": "row 2",
+      "row_sha256": "sha256:393a11bc254d9fdc3ffd261231ffd4666664e8ad7089c8b80c6d9a4a2a1185fc",
+      "record_id": "REC-001",
+      "record_type": "evidence",
+      "reported_at": "2026-08-20",
+      "status": "closed",
+      "evidence_state": "complete"
+    },
+    {
+      "id": "EV-3",
+      "summary": "Recorded evidence state for AI-002",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-002",
+      "row_locator": "row 3",
+      "row_sha256": "sha256:89dbb498624b3d6ec50f7454d993a6c12ec0e9f46c79d0426bb29014bfb0b139",
+      "record_id": "REC-002",
+      "record_type": "evidence_gap",
+      "reported_at": "2026-08-23",
+      "status": "open",
+      "evidence_state": "missing"
+    },
+    {
+      "id": "EV-4",
+      "summary": "Recorded evidence state for AI-003",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-003",
+      "row_locator": "row 4",
+      "row_sha256": "sha256:53a442eae00fb47989a7475340556625c04aced31c134ed3e0b655e34c184df1",
+      "record_id": "REC-003",
+      "record_type": "incident",
+      "reported_at": "2026-08-24",
+      "status": "open",
+      "evidence_state": "conflicting"
+    },
+    {
+      "id": "EV-5",
+      "summary": "Recorded evidence state for AI-004",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-004",
+      "row_locator": "row 5",
+      "row_sha256": "sha256:4c076f381d5f6975d126240eeb2d083cbf27f40357a7f605f367a71cef1ee931",
+      "record_id": "REC-004",
+      "record_type": "incident",
+      "reported_at": "2026-08-18",
+      "status": "open",
+      "evidence_state": "complete"
+    },
+    {
+      "id": "EV-6",
+      "summary": "Recorded evidence state for AI-005",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-005",
+      "row_locator": "row 6",
+      "row_sha256": "sha256:e8346fc35b954622dadb8d096bd6bd82c6b7ea69894ad1aa57ce10aaadda18fd",
+      "record_id": "REC-005",
+      "record_type": "evidence_gap",
+      "reported_at": "2026-08-25",
+      "status": "open",
+      "evidence_state": "stale"
+    },
+    {
+      "id": "EV-7",
+      "summary": "Recorded evidence state for AI-005",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-005",
+      "row_locator": "row 7",
+      "row_sha256": "sha256:89fe2bb010d2ed7f5e6b4365e765f9be622bd9e2ea15187b1de132dc4306e677",
+      "record_id": "REC-006",
+      "record_type": "evidence",
+      "reported_at": "2026-08-25",
+      "status": "open",
+      "evidence_state": "complete"
+    },
+    {
+      "id": "EV-8",
+      "summary": "Recorded evidence state for AI-006",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-006",
+      "row_locator": "row 8",
+      "row_sha256": "sha256:e1be02fc03162eec0b7e71acf735cf96db60a8c6c3949d760f6c34fdf69c425b",
+      "record_id": "REC-007",
+      "record_type": "evidence",
+      "reported_at": "2026-08-14",
+      "status": "closed",
+      "evidence_state": "complete"
+    },
+    {
+      "id": "EV-9",
+      "summary": "Recorded evidence state for AI-007",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-007",
+      "row_locator": "row 9",
+      "row_sha256": "sha256:12b5ced6ff33f53ee9b7dbc5e52078015d31f86f65eb418bcc902bc35ec903a0",
+      "record_id": "REC-008",
+      "record_type": "incident",
+      "reported_at": "2026-08-21",
+      "status": "open",
+      "evidence_state": "conflicting"
+    },
+    {
+      "id": "EV-10",
+      "summary": "Recorded evidence state for AI-008",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-008",
+      "row_locator": "row 10",
+      "row_sha256": "sha256:751ecbec6da97516898972b8fb459f0f514fb6e88c15d9680ae22996ffb0c0af",
+      "record_id": "REC-009",
+      "record_type": "evidence",
+      "reported_at": "2026-08-19",
+      "status": "open",
+      "evidence_state": "partial"
+    },
+    {
+      "id": "EV-11",
+      "summary": "Recorded evidence state for AI-008",
+      "evidence_ids": [
+        "SRC-EVIDENCE"
+      ],
+      "owner": "System owner",
+      "rationale": "Recorded observation only; no incident marked closed here",
+      "system_id": "AI-008",
+      "row_locator": "row 11",
+      "row_sha256": "sha256:84e4b279763a8c9777660ebf86bb873ede9ce5932ffa4af077168216e2914971",
+      "record_id": "REC-010",
+      "record_type": "exception_request",
+      "reported_at": "2026-08-26",
+      "status": "draft",
+      "evidence_state": "missing"
+    }
+  ],
+  "omissions": "Original source bytes and private owner/contact/incident narratives remain in ignored captures/"
+}
